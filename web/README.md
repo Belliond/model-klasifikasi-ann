@@ -4,6 +4,8 @@ Dek presentasi berbasis web (24 slide, 16:9) untuk Tugas Besar Inteligensi Buata
 Tema gelap navy + cyan, semua angka diambil dari model yang benar-benar dilatih.
 Setiap slide punya **catatan narasi** untuk pembicara.
 
+Versi online: **https://belliond.github.io/model-klasifikasi-ann/** (GitHub Pages, dari branch `gh-pages`).
+
 ## Cara menjalankan
 
 **Cara paling cepat:** klik dua kali `index.html`. Situs berjalan tanpa server dan tanpa internet
