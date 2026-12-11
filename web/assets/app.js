@@ -57,10 +57,28 @@
   window.toggleNotes = toggleNotes;
 
   /* ---------- skala panggung ---------- */
+  /* Area wajah: strip kosong di kanan layar. faceWant = keinginan pengguna,
+     body.face baru aktif kalau lebar layar memang cukup. */
+  var BAND_RATIO = 0.22;
+  var BAND_MIN_W = 1100;
+  var faceWant = false;
+  var btnFace = document.getElementById('btnFace');
+
   function fit() {
-    var s = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    var band = (faceWant && window.innerWidth >= BAND_MIN_W)
+      ? Math.round(window.innerWidth * BAND_RATIO) : 0;
+    document.body.classList.toggle('face', band > 0);
+    document.documentElement.style.setProperty('--band', band + 'px');
+    var s = Math.min((window.innerWidth - band) / STAGE_W, window.innerHeight / STAGE_H);
     screenEl.style.setProperty('--s', s);
   }
+
+  function toggleFace(on) {
+    faceWant = on === undefined ? !faceWant : on;
+    btnFace.setAttribute('aria-pressed', faceWant ? 'true' : 'false');
+    fit();
+  }
+  window.toggleFace = toggleFace;
   window.addEventListener('resize', fit);
   fit();
 
@@ -132,6 +150,7 @@
       case 'f': case 'F': e.preventDefault(); fullscreen(); break;
       case 'o': case 'O': e.preventDefault(); toggleOverview(); break;
       case 'n': case 'N': e.preventDefault(); toggleNotes(); break;
+      case 'c': case 'C': e.preventDefault(); toggleFace(); break;
       case 'Escape':
         if (overview.classList.contains('on')) { e.preventDefault(); toggleOverview(false); }
         else if (notes.classList.contains('on')) { e.preventDefault(); toggleNotes(false); }
@@ -171,6 +190,7 @@
   document.getElementById('btnFull').addEventListener('click', fullscreen);
   document.getElementById('btnGrid').addEventListener('click', function () { toggleOverview(); });
   btnNotes.addEventListener('click', function () { toggleNotes(); });
+  btnFace.addEventListener('click', function () { toggleFace(); });
 
   /* ---------- mulai ---------- */
   var start = 0;
@@ -181,4 +201,7 @@
 
   /* ?notes=1 -> panel catatan langsung terbuka (untuk latihan/rekaman) */
   if (/[?&]notes\b/.test(location.search)) toggleNotes(true);
+
+  /* ?face=1 -> area wajah langsung aktif */
+  if (/[?&]face\b/.test(location.search)) toggleFace(true);
 })();

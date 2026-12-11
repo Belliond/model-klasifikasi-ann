@@ -391,6 +391,36 @@ table.cmp td + td { font-family: var(--mono); font-variant-numeric: tabular-nums
 }
 #hint.off { opacity: 0; }
 
+/* ---------- area wajah ----------
+   Menyisakan strip kosong di sisi kanan layar untuk menempelkan rekaman
+   kamera, jadi isi slide tidak tertutup. Diaktifkan dengan tombol C atau
+   ?face=1, dan hanya kalau lebar layar cukup. */
+#band { display: none; }
+body.face #band {
+  display: grid; place-items: center;
+  position: absolute; right: 0; top: 0; bottom: 0; width: var(--band, 0px);
+  background: var(--bg-0); border-left: 1px solid var(--line);
+}
+#band .slot {
+  width: 84%; aspect-ratio: 16 / 9;
+  border: 1px dashed rgba(34, 211, 238, .45); border-radius: 14px;
+  padding: 14px; display: grid; place-content: center; gap: 8px; text-align: center;
+  font-family: var(--mono); font-size: clamp(9px, 1.05vw, 13px);
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(34, 211, 238, .8);
+}
+#band .slot small {
+  display: block; font-family: var(--body); font-size: clamp(9px, .95vw, 12px);
+  letter-spacing: .02em; text-transform: none; color: var(--fg-mute);
+}
+
+/* geser seluruh isi layar ke kiri supaya tidak bersinggungan dengan strip */
+body.face #screen { left: calc(50% - var(--band, 0px) / 2); }
+body.face #topbar { padding-right: calc(var(--band, 0px) + 26px); }
+body.face #controls { right: calc(var(--band, 0px) + 22px); }
+body.face #progress { right: var(--band, 0px); }
+body.face #notes { right: var(--band, 0px); }
+body.face #overview { right: var(--band, 0px); }
+
 /* ---------- ringkasan semua slide ---------- */
 #overview {
   position: fixed; inset: 0; z-index: 40;

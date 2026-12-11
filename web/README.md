@@ -27,6 +27,7 @@ python -m http.server 8000 --directory web
 | `←` `↑` `PageUp` | slide sebelumnya |
 | `Home` / `End` | slide pertama / terakhir |
 | `N` | buka/tutup **catatan narasi** pembicara |
+| `C` | buka/tutup **area wajah** (strip kosong di kanan untuk kamera) |
 | `F` | layar penuh |
 | `O` | ringkasan semua slide (klik untuk melompat) |
 | `Esc` | tutup catatan / ringkasan |
@@ -34,7 +35,24 @@ python -m http.server 8000 --directory web
 
 Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang satu bagian saja.
 Tambahkan `?notes=1` (mis. `index.html?notes=1#s7`) untuk membuka panel catatan langsung —
-praktis saat latihan atau merekam narasi.
+praktis saat latihan atau merekam narasi. Tambahkan `?face=1` untuk langsung membuka area wajah.
+
+## Merekam dengan area wajah
+
+Tekan `C` (atau buka `?face=1`). Sayap kanan layar dikosongkan dan diberi kotak garis putus-putus
+bertanda **AREA WAJAH** berukuran 16:9. Slide otomatis mengecil dan bergeser ke kiri, jadi isi
+slide tidak pernah tertutup. Panel catatan juga berhenti sebelum strip itu, sehingga wajah tetap
+terlihat saat membaca narasi.
+
+Dua cara memakai area itu:
+
+1. **OBS / perekam layar** — tambahkan sumber *Video Capture Device*, letakkan menutupi kotak
+   AREA WAJAH, lalu rekam seluruh layar. Hasil rekaman sudah berisi slide + wajah, tanpa editing.
+2. **Editing terpisah** — rekam slide dan kamera sendiri-sendiri, lalu tempel rekaman kamera
+   di atas kotak itu saat menyunting.
+
+Strip hanya muncul di layar lebar (≥ 1100 px); lebarnya 22% layar. Di layar sempit tombol `C`
+tidak berefek agar tata letak tidak rusak, dan strip tidak ikut tercetak ke PDF.
 
 ## Struktur slide
 
