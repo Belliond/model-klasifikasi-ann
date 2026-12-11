@@ -66,3 +66,6 @@ praktis saat latihan atau merekam narasi.
 - PDF cadangan: `../deliverables/DimarFamiglia_124140152_124140200_124140212_124140020_Presentasi_Web.pdf`
   (23 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
 - Menghormati `prefers-reduced-motion`.
+- Di ponsel: posisi tegak menampilkan petunjuk "putar perangkat" karena format 16:9 tidak
+  terbaca di layar sempit; posisi mendatar menampilkan dek dengan bilah kontrol dikecilkan
+  dan petunjuk papan ketik disembunyikan. Untuk merekam video, tetap pakai laptop.

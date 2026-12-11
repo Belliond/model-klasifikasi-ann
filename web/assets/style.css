@@ -64,12 +64,16 @@ img { display: block; max-width: 100%; }
 #stage {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
 }
 
+/* Panggung dipusatkan dengan margin negatif, bukan grid centering: kotak
+   1600x900 lebih besar dari layar ponsel, dan grid centering menaruh isi
+   meleset begitu kotaknya meluber keluar viewport. */
 #screen {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -450px 0 0 -800px;
   width: 1600px;
   height: 900px;
   transform: scale(var(--s, 1));
@@ -489,6 +493,33 @@ html.static .slide,
 html.static .slide [data-anim] { transition: none; }
 html.static .slide [data-anim] { opacity: 1; transform: none; }
 
+/* ---------- layar kecil / ponsel ---------- */
+@media (max-width: 900px), (max-height: 560px) {
+  /* petunjuk papan ketik tidak berguna di layar sentuh */
+  #hint { display: none; }
+  #topbar { padding: 8px 14px; font-size: 10.5px; letter-spacing: .1em; }
+  #topbar .right { gap: 8px; }
+  #controls { right: 10px; bottom: 10px; gap: 6px; }
+  #controls button { width: 38px; height: 38px; border-radius: 10px; }
+  #controls button svg { width: 17px; height: 17px; }
+}
+
+/* Ponsel dalam posisi tegak: panggung 16:9 diskalakan jadi terlalu kecil
+   untuk dibaca, jadi minta perangkat diputar alih-alih menampilkan sisa. */
+#rotate { display: none; }
+@media (orientation: portrait) and (max-width: 820px) {
+  #rotate { position: fixed; inset: 0; z-index: 100; display: block; background: var(--bg-0); }
+  #rotate .inner {
+    /* dikunci lebar lalu dipusatkan dengan translate: tidak bisa meleset
+       walau isinya lebih lebar dari layar */
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 100%; max-width: 320px; padding: 0 16px; text-align: center;
+  }
+}
+#rotate svg { width: 60px; height: 60px; margin: 0 auto 18px; color: var(--cyan); }
+#rotate .title { font-size: 18px; font-weight: 600; color: var(--fg); margin-bottom: 12px; }
+#rotate p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--fg-mute); }
+
 /* ---------- cetak / ekspor PDF: satu slide = satu halaman ---------- */
 @media print {
   @page { size: 1600px 900px; margin: 0; }
@@ -500,11 +531,15 @@ html.static .slide [data-anim] { opacity: 1; transform: none; }
     print-color-adjust: exact;
   }
 
-  #hud, #overview, #notes { display: none !important; }
+  #hud, #overview, #notes, #rotate { display: none !important; }
 
   #stage { position: static; display: block; }
 
   #screen {
+    position: static;
+    left: auto;
+    top: auto;
+    margin: 0;
     width: 1600px;
     height: auto;
     transform: none !important;
