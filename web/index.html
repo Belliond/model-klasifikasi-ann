@@ -14,7 +14,7 @@
   <div id="screen">
 
     <!-- ══════════════ 1 · SAMPUL ══════════════ -->
-    <section class="slide cover" id="s01" data-chapter="0" data-chapter-name="Pembuka" data-title="Sampul & Anggota Kelompok" aria-label="Sampul">
+    <section class="slide cover" id="s01" data-chapter="0" data-chapter-name="Pembuka" data-title="Sampul & Anggota Kelompok" aria-label="Sampul" data-dur="0:40" data-notes="Selamat pagi, kami kelompok <b>Dimar Famiglia</b>. Anggota kami: Arief Fandi Satria, Krisna Dwi Cristian, Rifqi Maalik Putra Afrian, dan Arya Dimar Fath. Pada Tugas Besar Inteligensi Buatan ini kami membangun dua model <b>Artificial Neural Network</b>: satu klasifikasi biner memakai dataset CDC Diabetes Health Indicators, dan satu klasifikasi tujuh kelas memakai Dry Bean Dataset. Alasan kami memilih dua kasus yang kontras adalah supaya bisa membandingkan perilaku jaringan saraf pada data yang sangat timpang versus data yang relatif seimbang. Semua angka yang akan kami tampilkan berasal dari model yang benar-benar kami latih, dan dievaluasi pada data uji yang tidak pernah dilihat model.">
       <div class="bg" style="background-image:url('assets/img/bg-corridor.jpg')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -46,7 +46,7 @@
     </section>
 
     <!-- ══════════════ 2 · PETA PRESENTASI ══════════════ -->
-    <section class="slide" id="s02" data-chapter="0" data-chapter-name="Pembuka" data-title="Peta Presentasi" aria-label="Peta presentasi">
+    <section class="slide" id="s02" data-chapter="0" data-chapter-name="Pembuka" data-title="Peta Presentasi" aria-label="Peta presentasi" data-dur="0:40" data-notes="Presentasi ini terbagi empat bagian sesuai komponen yang diminta. <b>Pertama, Pendahuluan</b>: dua dataset, karakteristik kelas, kualitas data, dan alur praproses. <b>Kedua, Landasan Teori</b>: dasar MLP, fungsi aktivasi dan loss, optimizer, regularisasi, serta metrik evaluasi. <b>Ketiga, Simulasi dan Hasil Eksperimen</b>: konfigurasi model, prosedur pelatihan, hasil pada data uji, lalu dua eksperimen tambahan yaitu class weight dan pemilihan threshold. <b>Keempat, Kesimpulan</b>: temuan utama, keterbatasan, dan saran pengembangan. Satu hal yang perlu ditekankan sejak awal: seluruh angka di presentasi ini berasal dari evaluasi sekali jalan pada data uji.">
       <div class="head">
         <div class="eyebrow" data-anim>Agenda</div>
         <h2 data-anim>Peta Presentasi</h2>
@@ -82,7 +82,7 @@
     </section>
 
     <!-- ══════════════ 3 · BAB 1 ══════════════ -->
-    <section class="slide divider" id="s03" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Bab 1 · Pendahuluan" aria-label="Bab 1 Pendahuluan">
+    <section class="slide divider" id="s03" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Bab 1 · Pendahuluan" aria-label="Bab 1 Pendahuluan" data-dur="0:20" data-notes="Kita mulai dari <b>Bab 1, Pendahuluan</b>. Di sini kami menjelaskan dua dataset yang kami pakai, karakteristik masing-masing, dan mengapa keduanya layak dibandingkan dalam satu eksperimen.">
       <div class="bg" style="background-image:url('assets/img/bg-city.jpg')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -94,7 +94,7 @@
     </section>
 
     <!-- ══════════════ 4 · LATAR BELAKANG ══════════════ -->
-    <section class="slide" id="s04" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Latar Belakang & Tujuan" aria-label="Latar belakang dan tujuan">
+    <section class="slide" id="s04" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Latar Belakang & Tujuan" aria-label="Latar belakang dan tujuan" data-dur="1:05" data-notes="Masalah utama pada dataset diabetes adalah <b>ketidakseimbangan kelas</b>. Kelas minoritas hanya 13,93 persen dari total, jadi rasionya sekitar enam banding satu. Ini penting karena model yang selalu menebak kelas mayoritas sudah mendapat accuracy 86 persen tanpa belajar apa pun. Pendekatan kami adalah <b>Multilayer Perceptron</b>, dengan satu fungsi build_ann yang dipakai untuk dua kasus. Tujuan kami membandingkan dua rezim klasifikasi yang jauh berbeda: tujuh kelas yang relatif seimbang versus dua kelas yang sangat timpang. Dari perbandingan ini kami ingin menunjukkan bahwa accuracy sering menipu, dan menentukan metrik mana yang layak dipercaya jauh lebih penting daripada sekadar mengejar skor tinggi.">
       <div class="head">
         <div class="eyebrow" data-anim>1.1 · Pemahaman Masalah</div>
         <h2 data-anim>Latar Belakang &amp; Tujuan</h2>
@@ -129,7 +129,7 @@
     </section>
 
     <!-- ══════════════ 5 · DATASET BINARY ══════════════ -->
-    <section class="slide" id="s05" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Dataset 1 · CDC Diabetes" aria-label="Dataset binary CDC Diabetes">
+    <section class="slide" id="s05" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Dataset 1 · CDC Diabetes" aria-label="Dataset binary CDC Diabetes" data-dur="1:00" data-notes="Dataset pertama adalah <b>CDC Diabetes Health Indicators</b>. Ukurannya 253.680 baris dengan 21 fitur, dan tidak ada nilai kosong. Terdapat 14 fitur biner dalam bentuk nol atau satu, seperti HighBP, Smoker, dan PhysActivity, serta tujuh fitur ordinal seperti BMI, GenHlth, kelompok usia, dan pendapatan. Distribusi kelasnya sangat tidak seimbang: <b>86,07 persen tidak diabetes</b> dan hanya <b>13,93 persen diabetes</b>, sekitar enam banding satu. Kami sengaja mempertahankan 24.206 baris duplikat karena data ini berasal dari kuesioner populasi, jadi baris identik adalah hal wajar, bukan kesalahan entri. Pembagiannya 202.944 baris latih dan 50.736 baris uji, dengan stratifikasi supaya proporsi kelas tetap sama di kedua bagian.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>Dataset 1 · binary-class</div>
         <h2 data-anim style="font-size:54px">CDC Diabetes Health Indicators</h2>
@@ -159,7 +159,7 @@
     </section>
 
     <!-- ══════════════ 6 · DATASET MULTI ══════════════ -->
-    <section class="slide" id="s06" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Dataset 2 · Dry Bean" aria-label="Dataset multi-class Dry Bean">
+    <section class="slide" id="s06" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Dataset 2 · Dry Bean" aria-label="Dataset multi-class Dry Bean" data-dur="1:00" data-notes="Dataset kedua adalah <b>Dry Bean Dataset</b>, berisi 13.611 baris dengan 16 fitur, dan juga tanpa nilai kosong. Semua fiturnya <b>geometris</b>, hasil ekstraksi citra biji: Area, Perimeter, MajorAxisLength, Eccentricity, Solidity, dan empat ShapeFactor. Targetnya tujuh kelas biji, dari DERMASON yang terbesar 3.546 baris atau 26 persen, sampai BOMBAY yang terkecil hanya 522 baris atau 3,84 persen — rasionya 6,8 banding satu, jauh lebih ringan dibanding diabetes. Pembagian datanya 10.888 latih dan 2.723 uji. Perbedaan karakter inilah yang nanti membuat hasil kedua model sangat kontras.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>Dataset 2 · multi-class</div>
         <h2 data-anim style="font-size:54px">Dry Bean Dataset</h2>
@@ -188,7 +188,7 @@
     </section>
 
     <!-- ══════════════ 7 · KUALITAS DATA & FITUR ══════════════ -->
-    <section class="slide" id="s07" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Kualitas Data & Sinyal Fitur" aria-label="Kualitas data dan fitur paling berpengaruh">
+    <section class="slide" id="s07" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Kualitas Data & Sinyal Fitur" aria-label="Kualitas data dan fitur paling berpengaruh" data-dur="0:55" data-notes="Sebelum melatih model, kami periksa kualitas data dan kekuatan sinyal fitur. Kedua dataset <b>bersih</b>: nol nilai kosong, dan seluruh fitur sudah numerik. Untuk target biji, kami encode dengan LabelEncoder menjadi integer nol sampai enam agar cocok dengan Softmax. Yang menarik, korelasi setiap fitur terhadap target diabetes semuanya lemah. Yang tertinggi hanya kesehatan umum 0,294, lalu BMI 0,217, dan kelompok usia 0,177. Tidak ada satu fitur pun di atas 0,3. Ini artinya hubungannya <b>non-linear</b> dan saling bertumpang tindih, sehingga garis pemisah sederhana tidak akan cukup. Justru inilah alasan kami memakai jaringan saraf, bukan sekadar mengikuti tren.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>1.2 · Pemeriksaan Awal</div>
         <h2 data-anim style="font-size:56px">Kualitas Data &amp; Sinyal Fitur</h2>
@@ -217,7 +217,7 @@
     </section>
 
     <!-- ══════════════ 8 · ALUR PRAPROSES ══════════════ -->
-    <section class="slide" id="s08" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Alur Praproses Data" aria-label="Alur praproses data">
+    <section class="slide" id="s08" data-chapter="1" data-chapter-name="Pendahuluan" data-title="Alur Praproses Data" aria-label="Alur praproses data" data-dur="1:00" data-notes="Alur praproses kami terdiri dari lima langkah. <b>Pertama</b>, membagi data 80 persen latih dan 20 persen uji dengan stratify sama dengan y, supaya proporsi kelas identik di kedua bagian, memakai random_state 42. <b>Kedua</b>, standardisasi fitur dengan StandardScaler yang di-fit hanya pada data latih, lalu diterapkan ke data uji — ini yang mencegah kebocoran informasi. <b>Ketiga</b>, pengodean target dengan LabelEncoder untuk tujuh kelas biji, sementara target diabetes sudah nol dan satu. <b>Keempat</b>, menghitung bobot kelas secara balanced, yang menghasilkan 0,58 untuk kelas mayoritas dan 3,59 untuk minoritas, rasio sekitar 6,18 kali. <b>Kelima</b>, menetapkan SEED 42 agar hasil dapat direproduksi, karena dropout memilih neuron secara acak setiap epoch.">
       <div class="head" style="margin-bottom:34px">
         <div class="eyebrow" data-anim>1.3 · Praproses</div>
         <h2 data-anim style="font-size:56px">Alur Praproses Data</h2>
@@ -252,7 +252,7 @@
     </section>
 
     <!-- ══════════════ 9 · BAB 2 ══════════════ -->
-    <section class="slide divider" id="s09" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Bab 2 · Landasan Teori" aria-label="Bab 2 Landasan teori">
+    <section class="slide divider" id="s09" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Bab 2 · Landasan Teori" aria-label="Bab 2 Landasan teori" data-dur="0:20" data-notes="Masuk ke <b>Bab 2, Landasan Teori</b>. Kami jelaskan bagaimana sebuah MLP belajar, mengapa memakai ReLU dan Dropout, serta mengapa accuracy bukan metrik yang tepat untuk data yang timpang.">
       <div class="bg" style="background-image:url('assets/img/bg-circuit.jpg')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -264,7 +264,7 @@
     </section>
 
     <!-- ══════════════ 10 · ANN & MLP ══════════════ -->
-    <section class="slide" id="s10" data-chapter="2" data-chapter-name="Landasan Teori" data-title="ANN & Multilayer Perceptron" aria-label="ANN dan Multilayer Perceptron">
+    <section class="slide" id="s10" data-chapter="2" data-chapter-name="Landasan Teori" data-title="ANN & Multilayer Perceptron" aria-label="ANN dan Multilayer Perceptron" data-dur="0:55" data-notes="Jaringan saraf tiruan dibangun dari <b>neuron</b>, yaitu unit yang menjumlahkan input berbobot lalu melewatkan hasilnya ke fungsi aktivasi: z sama dengan sigma w dikali x ditambah b, lalu a sama dengan f dari z. Arsitektur yang kami pakai adalah <b>Multilayer Perceptron</b>, yang menumpuk layer Dense — setiap neuron pada satu layer terhubung penuh ke seluruh neuron di layer berikutnya. Kami memakai dua layer tersembunyi dengan 64 dan 32 neuron, dan itu sudah memadai untuk data tabular berdimensi puluhan. Cara belajarnya tiga langkah: forward pass menghasilkan prediksi, loss mengukur kesalahan, lalu backpropagation menghitung gradien lewat aturan rantai dan bobot diperbarui.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>2.1 · Model</div>
         <h2 data-anim style="font-size:56px">ANN &amp; Multilayer Perceptron</h2>
@@ -298,7 +298,7 @@
     </section>
 
     <!-- ══════════════ 11 · AKTIVASI & LOSS ══════════════ -->
-    <section class="slide" id="s11" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Fungsi Aktivasi & Loss" aria-label="Fungsi aktivasi dan fungsi loss">
+    <section class="slide" id="s11" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Fungsi Aktivasi & Loss" aria-label="Fungsi aktivasi dan fungsi loss" data-dur="1:05" data-notes="Untuk <b>kasus multi-class</b>, neuron keluaran ada tujuh dengan aktivasi Softmax, yang menghasilkan distribusi peluang untuk tujuh kelas dan totalnya satu, dilatih dengan categorical cross-entropy, dan keputusannya memakai argmax. Untuk <b>kasus biner</b>, cukup satu neuron keluaran dengan aktivasi Sigmoid, menghasilkan satu peluang nol sampai satu, dilatih dengan binary cross-entropy, dan keputusannya memakai ambang. Di layer tersembunyi kami memakai ReLU, yaitu max nol dan z, karena murah dihitung dan tidak mengalami vanishing gradient seperti Sigmoid atau Tanh. Softmax dipasangkan dengan cross-entropy karena turunan loss terhadap logit menyederhana menjadi p dikurangi y, sehingga gradien tetap stabil meski peluang mendekati nol atau satu.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>2.2 · Aktivasi &amp; Loss</div>
         <h2 data-anim style="font-size:56px">Fungsi Aktivasi &amp; Fungsi Loss</h2>
@@ -338,7 +338,7 @@
     </section>
 
     <!-- ══════════════ 12 · CARA MODEL BELAJAR ══════════════ -->
-    <section class="slide" id="s12" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Adam, Dropout, Early Stopping" aria-label="Optimizer dan regularisasi">
+    <section class="slide" id="s12" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Adam, Dropout, Early Stopping" aria-label="Optimizer dan regularisasi" data-dur="1:00" data-notes="Untuk mengarahkan pelatihan, kami memakai empat hal. <b>Pertama</b>, optimizer Adam dengan learning rate 0,001: Adam menyimpan momen orde satu dan dua untuk setiap parameter, lalu menyesuaikan langkah per parameter — konvergennya cepat dan tidak sensitif terhadap perbedaan skala antar fitur. <b>Kedua</b>, dropout 0,2: dua puluh persen neuron dimatikan acak pada setiap langkah pelatihan, jadi jaringan tidak bergantung pada satu jalur tertentu. Ingat, dropout hanya aktif saat pelatihan; saat pengujian seluruh neuron aktif. <b>Ketiga</b>, early stopping yang memantau val_loss, dengan patience 8 untuk multi-class dan 5 untuk biner. <b>Keempat</b>, class weight, yang diterapkan hanya pada model biner.">
       <div class="head" style="margin-bottom:34px">
         <div class="eyebrow" data-anim>2.3 · Pelatihan &amp; Regularisasi</div>
         <h2 data-anim style="font-size:54px">Bagaimana Model Diarahkan</h2>
@@ -375,7 +375,7 @@
     </section>
 
     <!-- ══════════════ 13 · EVALUASI ══════════════ -->
-    <section class="slide" id="s13" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Evaluasi pada Data Tidak Seimbang" aria-label="Metrik evaluasi">
+    <section class="slide" id="s13" data-chapter="2" data-chapter-name="Landasan Teori" data-title="Evaluasi pada Data Tidak Seimbang" aria-label="Metrik evaluasi" data-dur="1:10" data-notes="Ini bagian yang paling penting secara konseptual. Dengan komposisi 86 banding 14, model yang selalu menebak tidak diabetes langsung mendapat accuracy <b>0,8607</b> tanpa mempelajari apa pun. Accuracy sama dengan TP plus TN dibagi N, dan itu menyembunyikan kegagalan pada kelas minoritas. Karena itu kami memakai <b>precision</b>, <b>recall</b>, dan <b>F1</b>. Precision mengukur dari yang diprediksi sakit berapa yang benar; recall mengukur dari yang benar-benar sakit berapa yang tertangkap; F1 adalah rata-rata harmonik keduanya. Untuk tujuh kelas kami memakai rata-rata macro, supaya BOMBAY yang hanya 3,84 persen berbobot sama dengan DERMASON yang 26 persen. Dan keputusan kami: pada skrining kesehatan, meloloskan penderita jauh lebih mahal daripada alarm palsu, jadi kami prioritaskan <b>recall</b>.">
       <div class="head" style="margin-bottom:28px">
         <div class="eyebrow" data-anim>2.4 · Metrik</div>
         <h2 data-anim style="font-size:54px">Mengapa Accuracy Tidak Cukup</h2>
@@ -412,7 +412,7 @@
     </section>
 
     <!-- ══════════════ 14 · BAB 3 ══════════════ -->
-    <section class="slide divider" id="s14" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Bab 3 · Simulasi & Hasil Eksperimen" aria-label="Bab 3 Simulasi dan hasil eksperimen">
+    <section class="slide divider" id="s14" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Bab 3 · Simulasi & Hasil Eksperimen" aria-label="Bab 3 Simulasi dan hasil eksperimen" data-dur="0:20" data-notes="<b>Bab 3, Simulasi dan Hasil Eksperimen</b>. Kami tampilkan konfigurasi kedua model, jalannya pelatihan, hasil pada data uji, lalu pengaruh class weight dan pemilihan threshold.">
       <div class="bg" style="background-image:url('assets/img/bg-medallion.jpg')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -424,7 +424,7 @@
     </section>
 
     <!-- ══════════════ 15 · ARSITEKTUR ══════════════ -->
-    <section class="slide" id="s15" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Arsitektur & Konfigurasi" aria-label="Arsitektur dan konfigurasi model">
+    <section class="slide" id="s15" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Arsitektur & Konfigurasi" aria-label="Arsitektur dan konfigurasi model" data-dur="1:05" data-notes="Model multi-class Dry Bean berarsitektur 16 masukan, lalu 64, 32 neuron tersembunyi, dan 7 keluaran, total 3.399 parameter. Aktivasi keluaran Softmax, loss categorical cross-entropy, maksimum 60 epoch, batch 64, patience 8, dan tanpa class weight karena kelasnya relatif seimbang. Model biner diabetes berarsitektur 21 masukan, 64, 32, lalu 1 keluaran, total 3.521 parameter. Aktivasi keluaran Sigmoid, loss binary cross-entropy, maksimum 40 epoch, batch 256, patience 5, dan dengan class weight 0,58 dan 3,59. Keduanya dibangun dari satu fungsi yang sama, build_ann, dengan dropout 0,2, Adam learning rate 0,001, dan validation split 15 persen. Batch size dibedakan karena ukuran dataset berbeda jauh.">
       <div class="head" style="margin-bottom:28px">
         <div class="eyebrow" data-anim>3.1 · Konfigurasi</div>
         <h2 data-anim style="font-size:56px">Arsitektur &amp; Konfigurasi</h2>
@@ -467,7 +467,7 @@
     </section>
 
     <!-- ══════════════ 16 · PROSEDUR PELATIHAN ══════════════ -->
-    <section class="slide" id="s16" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Prosedur Pelatihan" aria-label="Prosedur pelatihan">
+    <section class="slide" id="s16" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Prosedur Pelatihan" aria-label="Prosedur pelatihan" data-dur="1:05" data-notes="Prosedur pelatihannya lima langkah: bangun model lewat build_ann, latih dengan fit memakai 15 persen data latih sebagai validasi, pantau val_loss dengan restore_best_weights agar bobot terbaik dikembalikan, evaluasi pada data uji sekali saja tanpa penyesuaian ulang, lalu sapu threshold di data validasi dan terapkan ambang terpilih ke data uji. Yang sebenarnya terjadi pada <b>multi-class</b>: early stopping tidak pernah aktif, karena tidak ada delapan epoch berturut-turut tanpa perbaikan, sehingga seluruh 60 epoch terpakai, dan loss validasi terendah ada di epoch 58 yaitu 0,1841. Sedangkan <b>model biner</b> berhenti di epoch 23 karena loss validasi sempat naik, lalu bobot dikembalikan ke epoch 18 dengan nilai 0,5081. Jadi model yang dievaluasi adalah model epoch 18, bukan epoch 23 yang lebih buruk.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>3.2 · Pelatihan</div>
         <h2 data-anim style="font-size:56px">Prosedur Pelatihan</h2>
@@ -498,7 +498,7 @@
     </section>
 
     <!-- ══════════════ 17 · HASIL MULTI ══════════════ -->
-    <section class="slide" id="s17" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Multi-class · Dry Bean" aria-label="Hasil model multi-class">
+    <section class="slide" id="s17" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Multi-class · Dry Bean" aria-label="Hasil model multi-class" data-dur="0:55" data-notes="Hasil model multi-class pada data uji sangat baik. Accuracy <b>0,9240</b>, precision macro 0,9380, recall macro 0,9339, dan F1 macro 0,9357. ROC-AUC one-versus-rest mencapai <b>0,9956</b>, artinya model hampir sempurna memisahkan ketujuh kelas. Dari 2.723 biji uji, 2.516 terklasifikasi benar. Kalau kita lihat confusion matrix-nya, kesalahan terbanyak justru terjadi antar kelas yang mirip secara geometris, misalnya sesama kelas berukuran besar, bukan pada kelas langka seperti BOMBAY. Ini menunjukkan model benar-benar belajar bentuk, bukan sekadar menebak kelas mayoritas.">
       <div class="head" style="margin-bottom:26px">
         <div class="eyebrow" data-anim>3.3 · Hasil · multi-class</div>
         <h2 data-anim style="font-size:54px">Dry Bean · Akurasi 92,4%</h2>
@@ -522,7 +522,7 @@
     </section>
 
     <!-- ══════════════ 18 · HASIL BINARY ══════════════ -->
-    <section class="slide" id="s18" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Binary · Diabetes" aria-label="Hasil model binary">
+    <section class="slide" id="s18" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Binary · Diabetes" aria-label="Hasil model binary" data-dur="1:00" data-notes="Ini hasil model biner pada ambang 0,60. Accuracy <b>0,7841</b>, precision 0,3544, recall <b>0,6687</b>, dan F1 0,4633. Recall 0,67 artinya dari 7.069 penderita diabetes di data uji, 4.727 tertangkap dan 2.342 masih terlewat. Konsekuensinya ada 8.611 alarm palsu — inilah harga yang kami bayar untuk recall tinggi, dan itu yang menekan accuracy ke 0,78. Tapi perlu dicatat, ROC-AUC tetap <b>0,8261</b>. Artinya kemampuan model memeringkat risiko sebenarnya jauh lebih baik daripada yang terlihat dari accuracy. Kalau ambangnya digeser, angka-angkanya bisa berubah, dan itu yang kami bahas di slide berikutnya.">
       <div class="head" style="margin-bottom:26px">
         <div class="eyebrow" data-anim>3.3 · Hasil · binary (threshold 0,60)</div>
         <h2 data-anim style="font-size:54px">Diabetes · Recall 0,67</h2>
@@ -548,7 +548,7 @@
     </section>
 
     <!-- ══════════════ 19 · CLASS WEIGHT ══════════════ -->
-    <section class="slide" id="s19" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Pengaruh Class Weight" aria-label="Pengaruh class weight">
+    <section class="slide" id="s19" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Pengaruh Class Weight" aria-label="Pengaruh class weight" data-dur="1:00" data-notes="Eksperimen pertama kami adalah mengukur pengaruh <b>class weight</b>. Tanpa bobot kelas, accuracy memang terlihat bagus, 0,861, tetapi recall hanya <b>0,164</b> — artinya 84 persen penderita tidak terdeteksi. Setelah memakai class weight 0,5 untuk mayoritas dan 3,59 untuk minoritas, recall melonjak ke <b>0,814</b>, hampir lima kali lipat, dan F1 naik dari 0,276 ke 0,438. Harganya, accuracy turun ke 0,709. Pertukaran ini kami ambil secara sadar: untuk skrining kesehatan, lebih baik banyak orang diperiksa lanjut daripada penderita dibiarkan lolos tanpa peringatan.">
       <div class="head" style="margin-bottom:26px">
         <div class="eyebrow" data-anim>3.4 · Eksperimen · class weight</div>
         <h2 data-anim style="font-size:54px">Pengaruh Class Weight</h2>
@@ -569,7 +569,7 @@
     </section>
 
     <!-- ══════════════ 20 · THRESHOLD ══════════════ -->
-    <section class="slide" id="s20" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Pemilihan Threshold" aria-label="Pemilihan threshold">
+    <section class="slide" id="s20" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Pemilihan Threshold" aria-label="Pemilihan threshold" data-dur="1:10" data-notes="Eksperimen kedua adalah <b>pemilihan threshold</b>. Perlu dipahami, ambang 0,50 hanyalah nilai bawaan Sigmoid, bukan keharusan. Kami menyapu ambang dari 0,05 sampai 0,95 di data validasi untuk mencari titik kompromi terbaik. Pada ambang 0,50, recall 0,8137 dan F1 0,4377, tapi accuracy hanya 0,7087. Pada ambang <b>0,60</b>, recall turun ke 0,6687, tetapi F1 naik ke 0,4633 dan accuracy ke 0,7841 — inilah yang kami pakai. F1 sebenarnya mencapai maksimum 0,4664 di ambang 0,67, tetapi recall jatuh ke 0,568, dan keuntungan F1 yang tipis itu tidak sebanding dengan penderita yang hilang. Yang penting, ambang ditetapkan di data validasi, bukan di data uji, supaya hasil uji tetap jujur.">
       <div class="head" style="margin-bottom:26px">
         <div class="eyebrow" data-anim>3.5 · Eksperimen · threshold</div>
         <h2 data-anim style="font-size:54px">Pemilihan Threshold</h2>
@@ -592,7 +592,7 @@
     </section>
 
     <!-- ══════════════ 21 · SIMULASI PREDIKSI ══════════════ -->
-    <section class="slide" id="s21" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Simulasi Prediksi pada Data Uji" aria-label="Simulasi prediksi">
+    <section class="slide" id="s21" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Simulasi Prediksi pada Data Uji" aria-label="Simulasi prediksi" data-dur="1:05" data-notes="Di sini kami tunjukkan tiga contoh prediksi nyata, semuanya dari data uji yang belum pernah dilihat model. <b>Pasien A</b> dengan BMI 55, kesehatan umum 5, usia 55 sampai 59, dan tanpa aktivitas fisik, mendapat peluang <b>0,949</b> — diprediksi diabetes, dan benar. <b>Pasien B</b> dengan BMI 27, kesehatan umum 2, usia 40 sampai 44, dan aktif secara fisik, hanya <b>0,044</b> — diprediksi tidak diabetes, juga benar. Untuk biji, <b>contoh C</b> dengan Area 183.825 dan Perimeter 1.594,4 diprediksi BOMBAY dengan peluang di atas 0,99. Perlu ditegaskan, keluaran Sigmoid adalah peluang, bukan vonis. Aturan keputusan biner adalah p lebih besar sama dengan 0,60, dan multi-class memakai argmax dari tujuh peluang Softmax.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>3.6 · Simulasi</div>
         <h2 data-anim style="font-size:54px">Simulasi Prediksi pada Data Uji</h2>
@@ -646,7 +646,7 @@
     </section>
 
     <!-- ══════════════ 22 · BAB 4 ══════════════ -->
-    <section class="slide divider" id="s22" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Bab 4 · Kesimpulan" aria-label="Bab 4 Kesimpulan">
+    <section class="slide divider" id="s22" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Bab 4 · Kesimpulan" aria-label="Bab 4 Kesimpulan" data-dur="0:20" data-notes="Terakhir, <b>Bab 4, Kesimpulan</b>. Kami rangkum temuan utama, keterbatasan yang kami sadari, dan arah pengembangan berikutnya.">
       <div class="bg" style="background-image:url('assets/img/bg-spiral.png')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -658,7 +658,7 @@
     </section>
 
     <!-- ══════════════ 23 · KESIMPULAN ══════════════ -->
-    <section class="slide" id="s23" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Kesimpulan & Perbandingan" aria-label="Kesimpulan dan perbandingan">
+    <section class="slide" id="s23" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Kesimpulan & Perbandingan" aria-label="Kesimpulan dan perbandingan" data-dur="1:05" data-notes="Tiga temuan utama. <b>Pertama</b>, Dry Bean jauh lebih mudah dipelajari: F1 0,936 dibanding 0,463 pada diabetes. Fitur geometris benar-benar memisahkan kelas, jadi tujuh kelas pun tetap akurat. <b>Kedua</b>, diabetes adalah masalah yang sulit: fitur bertumpang tindih dengan korelasi maksimal hanya 0,294, dan rasionya enam banding satu. <b>Ketiga</b>, dan ini yang paling penting, kunci perbaikan bukan menambah layer. Perbaikan terbesar kami datang dari class weight dan pemilihan threshold — recall naik dari 0,164 ke 0,814, sementara arsitektur tetap 3,5 ribu parameter. Jadi pada data tabular, kualitas penanganan kelas dan pemilihan ambang keputusan memberi dampak yang jauh lebih besar daripada menambah kedalaman jaringan.">
       <div class="head" style="margin-bottom:26px">
         <div class="eyebrow" data-anim>4.1 · Kesimpulan</div>
         <h2 data-anim style="font-size:56px">Kesimpulan &amp; Perbandingan</h2>
@@ -679,7 +679,7 @@
     </section>
 
     <!-- ══════════════ 24 · KETERBATASAN & SARAN ══════════════ -->
-    <section class="slide" id="s24" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Keterbatasan & Saran" aria-label="Keterbatasan dan saran">
+    <section class="slide" id="s24" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Keterbatasan & Saran" aria-label="Keterbatasan dan saran" data-dur="1:05" data-notes="Kami sadar model ini masih punya keterbatasan. Recall diabetes berhenti di 0,67, artinya sekitar satu dari tiga penderita masih lolos dari skrining. Precision rendah, 0,354, jadi banyak alarm palsu yang bisa membebani tenaga medis kalau dipakai massal. Data CDC juga berasal dari kuesioner self-report, jadi rawan bias pelaporan, dan 24.206 baris duplikat kami pertahankan. Untuk pengembangan, kami sarankan penanganan ketidakseimbangan yang lebih kuat seperti SMOTE atau focal loss, kalibrasi probabilitas dengan Platt atau isotonic, pembanding model pohon seperti XGBoost atau LightGBM yang sering lebih unggul pada data tabular, serta pencarian hyperparameter yang sistematis dan fitur interaksi seperti BMI dikali kelompok usia. Sekian presentasi kami, terima kasih.">
       <div class="head" style="margin-bottom:32px">
         <div class="eyebrow" data-anim>4.2 · Refleksi</div>
         <h2 data-anim style="font-size:56px">Keterbatasan &amp; Saran</h2>
@@ -720,32 +720,6 @@
       </div>
     </section>
 
-    <!-- ══════════════ 25 · PENUTUP ══════════════ -->
-    <section class="slide cover" id="s25" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Penutup & Sesi Tanya Jawab" aria-label="Penutup dan sesi tanya jawab">
-      <div class="bg" style="background-image:url('assets/img/bg-corridor.jpg')"></div>
-      <div class="veil"></div>
-      <div class="wrap">
-        <div>
-          <div class="eyebrow" data-anim>Terima kasih</div>
-          <h1 data-anim style="font-size:88px">Sesi Tanya Jawab</h1>
-          <p class="lead" data-anim style="margin-top:20px;max-width:640px">
-            Kami terbuka untuk pertanyaan mengenai arsitektur, praproses, metrik,
-            maupun pemilihan threshold yang kami ambil.</p>
-        </div>
-        <div>
-          <div class="eyebrow" data-anim>Kelompok</div>
-          <h2 data-anim style="font-size:38px;margin-bottom:18px">Dimar Famiglia</h2>
-          <div class="roster">
-            <div class="row first" data-anim><span class="nm">Arief Fandi Satria</span><span class="nim">124140020</span></div>
-            <div class="row" data-anim><span class="nm">Krisna Dwi Cristian</span><span class="nim">124140152</span></div>
-            <div class="row" data-anim><span class="nm">Rifqi Maalik Putra Afrian</span><span class="nim">124140200</span></div>
-            <div class="row" data-anim><span class="nm">Arya Dimar Fath</span><span class="nim">124140212</span></div>
-          </div>
-          <div class="small" data-anim style="margin-top:20px">Teknik Informatika · Institut Teknologi Sumatera · 2026</div>
-        </div>
-      </div>
-    </section>
-
   </div>
 </div>
 
@@ -756,12 +730,13 @@
     <div class="right">
       <span id="chapter">Bab –</span>
       <span id="chapterName"></span>
-      <span id="counter">01 / 25</span>
+      <span id="counter">01 / 24</span>
     </div>
   </div>
 
   <div id="hint">
     <span><kbd>←</kbd> <kbd>→</kbd> berpindah slide</span>
+    <span><kbd>N</kbd> catatan narasi</span>
     <span><kbd>F</kbd> layar penuh</span>
     <span><kbd>O</kbd> ringkasan</span>
   </div>
@@ -773,6 +748,9 @@
     <button id="btnNext" type="button" aria-label="Slide berikutnya">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
     </button>
+    <button id="btnNotes" type="button" aria-pressed="false" aria-label="Catatan narasi" title="Catatan narasi (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+    </button>
     <button id="btnGrid" type="button" aria-label="Tampilkan semua slide">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     </button>
@@ -782,6 +760,20 @@
   </div>
 
   <div id="progress"><div class="bar"></div></div>
+</div>
+
+<!-- ══════════ CATATAN NARASI PRESENTER ══════════ -->
+<div id="notes" role="region" aria-label="Catatan narasi slide" aria-live="polite">
+  <div class="head">
+    <span class="label">Catatan Narasi</span>
+    <span class="meta">
+      <span id="notesNum">Slide 1 / 24</span>
+      <span class="dur" id="notesDur"></span>
+      <span><kbd>N</kbd> tutup</span>
+    </span>
+  </div>
+  <div id="notesTitle"></div>
+  <div id="notesBody"></div>
 </div>
 
 <!-- ══════════ RINGKASAN ══════════ -->

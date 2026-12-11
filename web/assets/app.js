@@ -21,8 +21,40 @@
   var overview = document.getElementById('overview');
   var ovGrid = document.getElementById('ovGrid');
   var hint = document.getElementById('hint');
+  var notes = document.getElementById('notes');
+  var notesTitle = document.getElementById('notesTitle');
+  var notesBody = document.getElementById('notesBody');
+  var notesDur = document.getElementById('notesDur');
+  var notesNum = document.getElementById('notesNum');
+  var btnNotes = document.getElementById('btnNotes');
 
   var i = 0;
+
+  /* ---------- catatan narasi per slide (diisi dari data-notes) ---------- */
+  var NOTES = slides.map(function (sl) {
+    return {
+      title: sl.dataset.title || '',
+      body: sl.dataset.notes || '',
+      dur: sl.dataset.dur || ''
+    };
+  });
+
+  function renderNotes() {
+    var n = NOTES[i];
+    notesTitle.textContent = n.title;
+    notesBody.innerHTML = n.body;
+    notesDur.textContent = n.dur ? '≈ ' + n.dur : '';
+    notesNum.textContent = 'Slide ' + (i + 1) + ' / ' + slides.length;
+  }
+
+  function toggleNotes(on) {
+    var next = on === undefined ? !notes.classList.contains('on') : on;
+    notes.classList.toggle('on', next);
+    document.body.classList.toggle('notes-open', next);
+    btnNotes.setAttribute('aria-pressed', next ? 'true' : 'false');
+    if (next) renderNotes();
+  }
+  window.toggleNotes = toggleNotes;
 
   /* ---------- skala panggung ---------- */
   function fit() {
@@ -79,6 +111,8 @@
       history.replaceState(null, '', '#s' + (i + 1));
     }
     document.title = (i + 1) + '. ' + (slides[i].dataset.title || '') + ' — Tubes AI Dimar Famiglia';
+
+    if (notes.classList.contains('on')) renderNotes();
   }
   window.goSlide = go;
 
@@ -97,7 +131,11 @@
       case 'End': e.preventDefault(); go(slides.length - 1); break;
       case 'f': case 'F': e.preventDefault(); fullscreen(); break;
       case 'o': case 'O': e.preventDefault(); toggleOverview(); break;
-      case 'Escape': if (overview.classList.contains('on')) { e.preventDefault(); toggleOverview(false); } break;
+      case 'n': case 'N': e.preventDefault(); toggleNotes(); break;
+      case 'Escape':
+        if (overview.classList.contains('on')) { e.preventDefault(); toggleOverview(false); }
+        else if (notes.classList.contains('on')) { e.preventDefault(); toggleNotes(false); }
+        break;
     }
     hint.classList.add('off');
   });
@@ -132,6 +170,7 @@
   document.getElementById('btnNext').addEventListener('click', next);
   document.getElementById('btnFull').addEventListener('click', fullscreen);
   document.getElementById('btnGrid').addEventListener('click', function () { toggleOverview(); });
+  btnNotes.addEventListener('click', function () { toggleNotes(); });
 
   /* ---------- mulai ---------- */
   var start = 0;
@@ -139,4 +178,7 @@
   if (m) start = parseInt(m[1], 10) - 1;
   i = -1;
   go(start);
+
+  /* ?notes=1 -> panel catatan langsung terbuka (untuk latihan/rekaman) */
+  if (/[?&]notes\b/.test(location.search)) toggleNotes(true);
 })();

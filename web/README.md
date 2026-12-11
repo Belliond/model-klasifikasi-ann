@@ -1,7 +1,8 @@
 # Situs Presentasi — Dimar Famiglia
 
-Dek presentasi berbasis web (25 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
+Dek presentasi berbasis web (24 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
 Tema gelap navy + cyan, semua angka diambil dari model yang benar-benar dilatih.
+Setiap slide punya **catatan narasi** untuk pembicara.
 
 ## Cara menjalankan
 
@@ -23,12 +24,15 @@ python -m http.server 8000 --directory web
 | `→` `↓` `Spasi` `Enter` `PageDown` | slide berikutnya |
 | `←` `↑` `PageUp` | slide sebelumnya |
 | `Home` / `End` | slide pertama / terakhir |
+| `N` | buka/tutup **catatan narasi** pembicara |
 | `F` | layar penuh |
 | `O` | ringkasan semua slide (klik untuk melompat) |
-| `Esc` | tutup ringkasan |
+| `Esc` | tutup catatan / ringkasan |
 | Geser / roda tetikus | pindah slide |
 
 Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang satu bagian saja.
+Tambahkan `?notes=1` (mis. `index.html?notes=1#s7`) untuk membuka panel catatan langsung —
+praktis saat latihan atau merekam narasi.
 
 ## Struktur slide
 
@@ -38,7 +42,7 @@ Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang 
 | 3–8 | Bab 1: latar belakang, dua dataset, kualitas data, praproses | (a) Pendahuluan |
 | 9–13 | Bab 2: MLP, aktivasi & loss, Adam/dropout/early stopping, metrik | (b) Landasan Teori |
 | 14–21 | Bab 3: konfigurasi, prosedur latihan, hasil, class weight, threshold, simulasi | (c) Simulasi & Hasil |
-| 22–25 | Bab 4: kesimpulan, keterbatasan & saran, penutup | (d) Kesimpulan |
+| 22–24 | Bab 4: kesimpulan, keterbatasan & saran | (d) Kesimpulan |
 
 ## Berkas
 
@@ -46,7 +50,7 @@ Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang 
 |---|---|
 | `index.html` | seluruh isi slide |
 | `assets/style.css` | tema dan tata letak |
-| `assets/app.js` | navigasi, ringkasan, skala panggung |
+| `assets/app.js` | navigasi, ringkasan, catatan narasi, skala panggung |
 | `assets/fonts/fonts.css` | font Exo & Roboto Mono (tertanam, tanpa internet) |
 | `assets/img/` | grafik hasil eksperimen + latar dan ilustrasi |
 
@@ -55,6 +59,8 @@ Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang 
 - Panggung dikunci 1600×900 lalu diskalakan otomatis, jadi tata letak tidak pernah bergeser
   di layar atau proyektor apa pun.
 - `index.html?static=1` mematikan animasi masuk — dipakai saat mengekspor PDF.
+- Catatan narasi disimpan sebagai atribut `data-notes` / `data-dur` di tiap `<section class="slide">`,
+  jadi tidak ada berkas terpisah dan tidak ikut tercetak ke PDF.
 - PDF cadangan: `../deliverables/DimarFamiglia_124140152_124140200_124140212_124140020_Presentasi_Web.pdf`
-  (25 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
+  (24 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
 - Menghormati `prefers-reduced-motion`.
