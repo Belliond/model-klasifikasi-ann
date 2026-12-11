@@ -1,0 +1,60 @@
+# Situs Presentasi — Dimar Famiglia
+
+Dek presentasi berbasis web (25 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
+Tema gelap navy + cyan, semua angka diambil dari model yang benar-benar dilatih.
+
+## Cara menjalankan
+
+**Cara paling cepat:** klik dua kali `index.html`. Situs berjalan tanpa server dan tanpa internet
+(font dan gambar sudah ada di dalam folder ini).
+
+**Untuk merekam video** (disarankan, layar penuh tanpa bilah browser):
+
+```powershell
+# dari folder root proyek
+python -m http.server 8000 --directory web
+# lalu buka http://localhost:8000 di Chrome, tekan F untuk layar penuh
+```
+
+## Kontrol
+
+| Tombol | Fungsi |
+|---|---|
+| `→` `↓` `Spasi` `Enter` `PageDown` | slide berikutnya |
+| `←` `↑` `PageUp` | slide sebelumnya |
+| `Home` / `End` | slide pertama / terakhir |
+| `F` | layar penuh |
+| `O` | ringkasan semua slide (klik untuk melompat) |
+| `Esc` | tutup ringkasan |
+| Geser / roda tetikus | pindah slide |
+
+Alamat `index.html#s7` langsung membuka slide 7 — berguna untuk merekam ulang satu bagian saja.
+
+## Struktur slide
+
+| Slide | Isi | Komponen video |
+|---|---|---|
+| 1–2 | Sampul, peta presentasi | Pembuka |
+| 3–8 | Bab 1: latar belakang, dua dataset, kualitas data, praproses | (a) Pendahuluan |
+| 9–13 | Bab 2: MLP, aktivasi & loss, Adam/dropout/early stopping, metrik | (b) Landasan Teori |
+| 14–21 | Bab 3: konfigurasi, prosedur latihan, hasil, class weight, threshold, simulasi | (c) Simulasi & Hasil |
+| 22–25 | Bab 4: kesimpulan, keterbatasan & saran, penutup | (d) Kesimpulan |
+
+## Berkas
+
+| Berkas | Keterangan |
+|---|---|
+| `index.html` | seluruh isi slide |
+| `assets/style.css` | tema dan tata letak |
+| `assets/app.js` | navigasi, ringkasan, skala panggung |
+| `assets/fonts/fonts.css` | font Exo & Roboto Mono (tertanam, tanpa internet) |
+| `assets/img/` | grafik hasil eksperimen + latar dan ilustrasi |
+
+## Catatan teknis
+
+- Panggung dikunci 1600×900 lalu diskalakan otomatis, jadi tata letak tidak pernah bergeser
+  di layar atau proyektor apa pun.
+- `index.html?static=1` mematikan animasi masuk — dipakai saat mengekspor PDF.
+- PDF cadangan: `../deliverables/DimarFamiglia_124140152_124140200_124140212_124140020_Presentasi_Web.pdf`
+  (25 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
+- Menghormati `prefers-reduced-motion`.
