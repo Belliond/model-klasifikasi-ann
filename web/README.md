@@ -1,6 +1,6 @@
 # Situs Presentasi — Dimar Famiglia
 
-Dek presentasi berbasis web (24 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
+Dek presentasi berbasis web (23 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
 Tema gelap navy + cyan, semua angka diambil dari model yang benar-benar dilatih.
 Setiap slide punya **catatan narasi** untuk pembicara.
 
@@ -44,7 +44,7 @@ praktis saat latihan atau merekam narasi.
 | 3–8 | Bab 1: latar belakang, dua dataset, kualitas data, praproses | (a) Pendahuluan |
 | 9–13 | Bab 2: MLP, aktivasi & loss, Adam/dropout/early stopping, metrik | (b) Landasan Teori |
 | 14–21 | Bab 3: konfigurasi, prosedur latihan, hasil, class weight, threshold, simulasi | (c) Simulasi & Hasil |
-| 22–24 | Bab 4: kesimpulan, keterbatasan & saran | (d) Kesimpulan |
+| 22–23 | Bab 4: kesimpulan dan pembandingan kedua dataset | (d) Kesimpulan |
 
 ## Berkas
 
@@ -64,5 +64,5 @@ praktis saat latihan atau merekam narasi.
 - Catatan narasi disimpan sebagai atribut `data-notes` / `data-dur` di tiap `<section class="slide">`,
   jadi tidak ada berkas terpisah dan tidak ikut tercetak ke PDF.
 - PDF cadangan: `../deliverables/DimarFamiglia_124140152_124140200_124140212_124140020_Presentasi_Web.pdf`
-  (24 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
+  (23 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
 - Menghormati `prefers-reduced-motion`.
