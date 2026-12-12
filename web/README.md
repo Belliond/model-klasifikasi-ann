@@ -81,7 +81,7 @@ tidak berefek agar tata letak tidak rusak, dan strip tidak ikut tercetak ke PDF.
 - `index.html?static=1` mematikan animasi masuk — dipakai saat mengekspor PDF.
 - Catatan narasi disimpan sebagai atribut `data-notes` / `data-dur` di tiap `<section class="slide">`,
   jadi tidak ada berkas terpisah dan tidak ikut tercetak ke PDF.
-- PDF cadangan: `../deliverables/DimarFamiglia_124140152_124140200_124140212_124140020_Presentasi_Web.pdf`
+- PDF cadangan: `../deliverables/DimarFamiglia_124140020_124140152_124140200_124140212_Presentasi_Web.pdf`
   (25 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
 - Menghormati `prefers-reduced-motion`.
 - Di ponsel: posisi tegak menampilkan petunjuk "putar perangkat" karena format 16:9 tidak
