@@ -413,14 +413,14 @@
     </section>
 
     <!-- ══════════════ 14 · BAB 3 ══════════════ -->
-    <section class="slide divider" id="s14" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Bab 3 · Simulasi & Hasil Eksperimen" aria-label="Bab 3 Simulasi dan hasil eksperimen" data-dur="0:10" data-notes="Masuk <b>Bab 3, Simulasi dan Hasil Eksperimen</b>. Kami bahas konfigurasi, proses pelatihan, hasil pengujian, serta eksperimen class weight dan threshold.">
+    <section class="slide divider" id="s14" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Bab 3 · Simulasi & Hasil Eksperimen" aria-label="Bab 3 Simulasi dan hasil eksperimen" data-dur="0:12" data-notes="Masuk <b>Bab 3, Simulasi dan Hasil Eksperimen</b>. Kami bahas konfigurasi, proses pelatihan, hasil pengujian, dan eksperimen tambahan: class weight, PR-AUC, model pembanding, pemeriksaan duplikat, serta kalibrasi.">
       <div class="bg" style="background-image:url('assets/img/bg-medallion.jpg')"></div>
       <div class="veil"></div>
       <div class="wrap">
         <div class="big" data-anim>03</div>
         <h2 data-anim style="margin:14px 0 20px">Simulasi &amp; Hasil Eksperimen</h2>
         <p class="lead" data-anim>Konfigurasi kedua model, jalannya pelatihan, hasil pada data uji,
-          lalu pengaruh class weight dan pemilihan threshold.</p>
+          lalu eksperimen tambahan dan pemeriksaannya.</p>
       </div>
     </section>
 
@@ -468,7 +468,7 @@
     </section>
 
     <!-- ══════════════ 16 · PROSEDUR PELATIHAN ══════════════ -->
-    <section class="slide" id="s16" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Prosedur Pelatihan" aria-label="Prosedur pelatihan" data-dur="0:38" data-notes="Model dibangun, dilatih dengan 15 persen data latih sebagai validasi, val_loss dipantau, lalu bobot dikembalikan ke kondisi terbaik dan diuji satu kali saja tanpa diubah. Ambang disapu pada data validasi, bukan data uji. Yang terjadi: untuk data biji, early stopping tidak pernah aktif karena tidak ada 8 epoch macet berturut-turut, sehingga seluruh 60 epoch terpakai, terbaik di epoch 58 dengan loss 0,1841. Untuk data diabetes, pelatihan berhenti di epoch 23, tetapi bobot dikembalikan ke epoch 18 dengan loss 0,5081.">
+    <section class="slide" id="s16" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Prosedur Pelatihan" aria-label="Prosedur pelatihan" data-dur="0:34" data-notes="Model dibangun, dilatih dengan 15 persen data latih sebagai validasi, val_loss dipantau, lalu bobot dikembalikan ke kondisi terbaik dan diuji satu kali saja tanpa diubah. Yang terjadi: untuk data biji, early stopping tidak pernah aktif karena tidak ada 8 epoch macet berturut-turut, sehingga seluruh 60 epoch terpakai, terbaik di epoch 58 dengan loss 0,1841. Untuk data diabetes, pelatihan berhenti di epoch 23, tetapi bobot dikembalikan ke epoch 18 dengan loss 0,5081.">
       <div class="head" style="margin-bottom:30px">
         <div class="eyebrow" data-anim>3.2 · Pelatihan</div>
         <h2 data-anim style="font-size:56px">Prosedur Pelatihan</h2>
@@ -479,7 +479,6 @@
           <div class="step" data-anim><div class="n">2</div><div class="t">Latih dengan <span class="mono">fit()</span> dan <b>validation_split 15%</b> dari data latih</div></div>
           <div class="step" data-anim><div class="n">3</div><div class="t">Pantau <span class="mono">val_loss</span>; <b>restore_best_weights</b> mengembalikan bobot terbaik</div></div>
           <div class="step" data-anim><div class="n">4</div><div class="t">Evaluasi pada data uji — <b>sekali saja</b>, tanpa penyesuaian ulang</div></div>
-          <div class="step" data-anim><div class="n">5</div><div class="t">Sapu threshold di data validasi, lalu terapkan ambang terpilih ke data uji</div></div>
         </div>
         <div style="display:grid;gap:18px">
           <div class="card" data-anim>
@@ -523,24 +522,24 @@
     </section>
 
     <!-- ══════════════ 18 · HASIL BINARY ══════════════ -->
-    <section class="slide" id="s18" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Binary · Diabetes" aria-label="Hasil model binary" data-dur="0:28" data-notes="Untuk data diabetes pada ambang 0,60: akurasi 0,7841, precision 0,3544, recall <b>0,6687</b>, dan F1 0,4633. Recall 0,67 berarti dari 7.069 penderita pada data uji, 4.727 terdeteksi, 2.342 terlewat, ditambah 8.611 alarm palsu. Itulah harga dari recall tinggi, sekaligus penyebab akurasi turun ke 0,78. Namun ROC-AUC tetap <b>0,8261</b>, sehingga kemampuan mengurutkan risiko jauh lebih baik daripada yang terlihat dari akurasi.">
+    <section class="slide" id="s18" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Hasil Binary · Diabetes" aria-label="Hasil model binary" data-dur="0:27" data-notes="Untuk data diabetes pada ambang bawaan 0,50: akurasi 0,7087, precision 0,2993, recall <b>0,8137</b>, dan F1 0,4377. Recall 0,81 berarti dari 7.069 penderita pada data uji, 5.752 tertangkap dan hanya 1.317 terlewat; harganya 13.463 alarm palsu, sehingga akurasi turun ke 0,71. Namun ROC-AUC tetap <b>0,8261</b>, sehingga kemampuan mengurutkan risiko jauh lebih baik daripada yang terlihat dari akurasi.">
       <div class="head" style="margin-bottom:26px">
-        <div class="eyebrow" data-anim>3.4 · Hasil · binary (threshold 0,60)</div>
-        <h2 data-anim style="font-size:54px">Diabetes · Recall 0,67</h2>
+        <div class="eyebrow" data-anim>3.4 · Hasil · binary (threshold 0,50)</div>
+        <h2 data-anim style="font-size:54px">Diabetes · Recall 0,81</h2>
       </div>
       <div class="split wide-right" style="gap:40px">
         <div class="panel fill" data-anim><img src="assets/img/g_cm_binary.png" alt="Confusion matrix model binary diabetes"></div>
         <div style="display:grid;gap:16px;align-content:center">
           <div class="grid g2" style="flex:none;gap:14px">
-            <div class="stat" data-anim><span class="v" style="font-size:38px">0,7841</span><span class="k">Accuracy</span></div>
-            <div class="stat" data-anim><span class="v wn" style="font-size:38px">0,3544</span><span class="k">Precision</span></div>
-            <div class="stat" data-anim><span class="v cy" style="font-size:38px">0,6687</span><span class="k">Recall</span></div>
-            <div class="stat" data-anim><span class="v ok" style="font-size:38px">0,4633</span><span class="k">F1-score</span></div>
+            <div class="stat" data-anim><span class="v" style="font-size:38px">0,7087</span><span class="k">Accuracy</span></div>
+            <div class="stat" data-anim><span class="v wn" style="font-size:38px">0,2993</span><span class="k">Precision</span></div>
+            <div class="stat" data-anim><span class="v cy" style="font-size:38px">0,8137</span><span class="k">Recall</span></div>
+            <div class="stat" data-anim><span class="v ok" style="font-size:38px">0,4377</span><span class="k">F1-score</span></div>
           </div>
           <ul class="list" data-anim>
-            <li>Dari <b>7.069 penderita</b> di data uji, <b>4.727 tertangkap</b> dan <b>2.342 terlewat</b>.</li>
-            <li>Konsekuensinya <b>8.611 alarm palsu</b> — inilah harga yang dibayar untuk recall tinggi,
-              dan penyebab accuracy turun ke 0,78.</li>
+            <li>Dari <b>7.069 penderita</b> di data uji, <b>5.752 tertangkap</b> dan <b>1.317 terlewat</b>.</li>
+            <li>Konsekuensinya <b>13.463 alarm palsu</b> — inilah harga yang dibayar untuk recall tinggi,
+              dan penyebab accuracy turun ke 0,71.</li>
             <li>ROC-AUC tetap <span class="mono hl">0,8261</span> — daya pemeringkatan lebih baik daripada
               yang terlihat dari accuracy, meski PR-AUC 0,4181 menunjukkan batasnya (slide berikutnya).</li>
           </ul>
@@ -570,7 +569,7 @@
     </section>
 
     <!-- ══════════════ 20 · PR-AUC & INTERVAL ══════════════ -->
-    <section class="slide" id="s20" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="PR-AUC & Interval Kepercayaan" aria-label="PR-AUC dan interval kepercayaan" data-dur="0:37" data-notes="ROC-AUC 0,8261 terlihat baik, tetapi pada komposisi 86 banding 14 ia terlalu murah hati. PR-AUC memakai garis dasar prevalensi <b>0,1393</b>, bukan 0,5. Model memperoleh <b>0,4181</b>, sekitar tiga kali garis dasar, dengan lift 2,54 kali: orang yang ditandai berpeluang diabetes 2,5 kali lebih besar daripada orang acak. Bootstrap seribu resampel memberi F1 0,4556 sampai 0,4723 pada ambang 0,60, dan 0,4564 sampai 0,4738 pada 0,65. Kedua rentang bertumpang tindih, sehingga pemilihan ambang kami sebut kebijakan biaya, bukan optimasi angka.">
+    <section class="slide" id="s20" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="PR-AUC & Interval Kepercayaan" aria-label="PR-AUC dan interval kepercayaan" data-dur="0:32" data-notes="ROC-AUC 0,8261 terlihat baik, tetapi pada komposisi 86 banding 14 ia terlalu murah hati. PR-AUC memakai garis dasar prevalensi <b>0,1393</b>, bukan 0,5. Model memperoleh <b>0,4181</b>, sekitar tiga kali garis dasar, dengan lift 2,15 kali: orang yang ditandai berpeluang diabetes 2,2 kali lebih besar daripada orang acak. Bootstrap seribu resampel memberi F1-score 0,4297 sampai 0,4451 pada ambang 0,50. Rentangnya sempit, tetapi ketidakpastian akibat inisialisasi bobot tidak tercakup di dalamnya.">
       <div class="head" style="margin-bottom:22px">
         <div class="eyebrow" data-anim>3.6 · Evaluasi · PR-AUC &amp; ketidakpastian</div>
         <h2 data-anim style="font-size:52px">PR-AUC 0,42, Bukan 0,83</h2>
@@ -580,20 +579,20 @@
         <div style="display:grid;gap:12px;align-content:center">
           <div class="grid g2" style="flex:none;gap:12px">
             <div class="stat" data-anim><span class="v cy" style="font-size:33px">0,4181</span><span class="k">PR-AUC · CI 0,408–0,428</span></div>
-            <div class="stat" data-anim><span class="v ok" style="font-size:33px">2,54×</span><span class="k">Lift precision</span></div>
+            <div class="stat" data-anim><span class="v ok" style="font-size:33px">2,15×</span><span class="k">Lift precision</span></div>
           </div>
           <ul class="list" data-anim>
             <li>Garis dasar PR-AUC bukan 0,5, melainkan prevalensi <span class="mono">0,1393</span>.</li>
             <li>ROC-AUC 0,8261 terlalu murah hati pada kelas timpang; PR-AUC 0,4181 hanya tiga kali garis dasar.</li>
-            <li>Bootstrap 1.000 resampel: F1 <span class="mono">0,4633 [0,4556–0,4723]</span>, accuracy Dry Bean <span class="mono">0,9240 [0,9137–0,9335]</span>.</li>
-            <li>Ambang 0,60 dan 0,65 bertumpang tindih, sehingga 0,60 dipilih sebagai kebijakan biaya.</li>
+            <li>Bootstrap 1.000 resampel: F1 <span class="mono">0,4377 [0,4297–0,4451]</span>, accuracy Dry Bean <span class="mono">0,9240 [0,9137–0,9335]</span>.</li>
+            <li>Interval mengukur variasi sampel uji saja; variasi pelatihan diperiksa lewat pelatihan ulang pada pemeriksaan duplikat.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ══════════════ 21 · MODEL PEMBANDING ══════════════ -->
-    <section class="slide" id="s21" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Perbandingan Model Pembanding" aria-label="Perbandingan dengan model pembanding" data-dur="0:38" data-notes="Pertanyaan wajar: apakah jaringan saraf lebih baik daripada model biasa? Kami melatih regresi logistik, pohon keputusan, dan gradient boosting pada data, scaler, dan bobot kelas yang sama. Hasilnya jujur: pada diabetes F1 kami 0,4377, di bawah regresi logistik 0,4413 dan gradient boosting 0,4411; PR-AUC kami 0,4181, gradient boosting 0,4231. Pada data biji kami unggul 0,0013 sampai 0,0022. Seluruh selisih lebih kecil daripada lebar interval kepercayaan, sehingga keempat model setara: keunggulan kami berasal dari bobot kelas dan pemilihan ambang, bukan arsitektur.">
+    <section class="slide" id="s21" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Perbandingan Model Pembanding" aria-label="Perbandingan dengan model pembanding" data-dur="0:37" data-notes="Pertanyaan wajar: apakah jaringan saraf lebih baik daripada model biasa? Kami melatih regresi logistik, pohon keputusan, dan gradient boosting pada data, scaler, dan bobot kelas yang sama. Hasilnya jujur: pada diabetes F1 kami 0,4377, di bawah regresi logistik 0,4413 dan gradient boosting 0,4411; PR-AUC kami 0,4181, gradient boosting 0,4231. Pada data biji kami unggul 0,0013 sampai 0,0022. Seluruh selisih lebih kecil daripada lebar interval kepercayaan, sehingga keempat model setara: keunggulan kami berasal dari bobot kelas, bukan arsitektur.">
       <div class="head" style="margin-bottom:14px">
         <div class="eyebrow" data-anim>3.7 · Evaluasi · pembanding</div>
         <h2 data-anim style="font-size:50px">Setara, Bukan Unggul</h2>
@@ -624,37 +623,14 @@
       </table>
       <p class="small" data-anim style="margin-top:14px">
         Seluruh selisih lebih kecil daripada lebar interval kepercayaan, sehingga keempat model
-        dinyatakan setara. Perbaikan terbesar tetap berasal dari bobot kelas dan pemilihan ambang.
+        dinyatakan setara. Perbaikan terbesar tetap berasal dari bobot kelas.
       </p>
     </section>
 
-    <!-- ══════════════ 22 · THRESHOLD ══════════════ -->
-    <section class="slide" id="s22" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Pemilihan Threshold" aria-label="Pemilihan threshold" data-dur="0:38" data-notes="Eksperimen berikutnya pemilihan ambang. Ambang 0,50 hanyalah nilai bawaan Sigmoid, bukan keharusan. Kami menyapu ambang 0,05 sampai 0,95 pada data validasi, bukan data uji. Pada 0,50 recall 0,8137, F1 0,4377, akurasi 0,7087. Pada <b>0,60</b> recall turun ke 0,6687, tetapi F1 naik menjadi 0,4633 dan akurasi 0,7841; inilah yang kami pakai. F1 tertinggi ada pada 0,65 yaitu 0,4650, tetapi recall jatuh ke 0,5947. Selisih F1 hanya 0,17 poin persen dan interval kepercayaan keduanya bertumpang tindih, sedangkan recall turun 7,4 poin persen.">
-      <div class="head" style="margin-bottom:26px">
-        <div class="eyebrow" data-anim>3.8 · Eksperimen · threshold</div>
-        <h2 data-anim style="font-size:54px">Pemilihan Threshold</h2>
-      </div>
-      <div class="split wide-right" style="gap:44px">
-        <div class="panel fill" data-anim><img src="assets/img/g_threshold.png" alt="Grafik pergeseran threshold terhadap recall, F1, dan precision"></div>
-        <div style="display:grid;gap:16px;align-content:center">
-          <div class="stat" data-anim><span class="v cy">0,60</span><span class="k">Ambang yang dipakai</span></div>
-          <ul class="list" data-anim>
-            <li>Ambang 0,50 hanyalah nilai bawaan Sigmoid, bukan keharusan.
-              Sapuan 0,05–0,95 pada <b>data validasi</b> menunjukkan titik kompromi terbaik.</li>
-            <li><b>0,50</b> → recall 0,8137 · F1 0,4377 · accuracy 0,7087</li>
-            <li><b>0,60</b> → recall 0,6687 · F1 0,4633 · accuracy 0,7841 &nbsp;<span class="cy">(dipakai)</span></li>
-            <li><b>0,65</b> → F1 maksimum 0,4650, tetapi recall jatuh ke 0,5947 — keuntungan F1
-              tidak sebanding dengan penderita yang hilang.</li>
-            <li>Ambang ditetapkan di data validasi, <b>bukan</b> di data uji, agar hasil uji tetap jujur.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ 23 · SIMULASI PREDIKSI ══════════════ -->
-    <section class="slide" id="s23" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Simulasi Prediksi pada Data Uji" aria-label="Simulasi prediksi" data-dur="0:38" data-notes="Terakhir kami coba tiga contoh langsung, semuanya dari data uji, jadi belum pernah dilihat model. Pasien pertama: BMI 55, kondisi kesehatan 5, usia 55-an, tanpa aktivitas fisik; peluangnya <b>0,949</b>, diprediksi diabetes, dan benar. Pasien kedua sebaliknya: BMI 27, kondisi kesehatan 2, aktif fisik; peluangnya hanya <b>0,044</b>, diprediksi tidak diabetes, dan benar. Satu biji dengan Area 183.825 diprediksi BOMBAY dengan peluang di atas 0,99. Keluaran Sigmoid adalah peluang, bukan vonis; untuk biner kami memakai ambang 0,60, sedangkan multi-class mengambil peluang tertinggi.">
+    <!-- ══════════════ 22 · SIMULASI PREDIKSI ══════════════ -->
+    <section class="slide" id="s22" data-chapter="3" data-chapter-name="Simulasi &amp; Hasil" data-title="Simulasi Prediksi pada Data Uji" aria-label="Simulasi prediksi" data-dur="0:39" data-notes="Terakhir kami coba tiga contoh langsung, semuanya dari data uji, jadi belum pernah dilihat model. Pasien pertama: BMI 55, kondisi kesehatan 5, usia 55-an, tanpa aktivitas fisik; peluangnya <b>0,949</b>, diprediksi diabetes, dan benar. Pasien kedua sebaliknya: BMI 27, kondisi kesehatan 2, aktif fisik; peluangnya hanya <b>0,044</b>, diprediksi tidak diabetes, dan benar. Satu biji dengan Area 183.825 diprediksi BOMBAY dengan peluang di atas 0,99. Keluaran Sigmoid adalah peluang, bukan vonis; untuk biner kami memakai ambang bawaan 0,50, sedangkan multi-class mengambil peluang tertinggi.">
       <div class="head" style="margin-bottom:30px">
-        <div class="eyebrow" data-anim>3.9 · Simulasi</div>
+        <div class="eyebrow" data-anim>3.8 · Simulasi</div>
         <h2 data-anim style="font-size:54px">Simulasi Prediksi pada Data Uji</h2>
       </div>
       <div class="grid g3" style="flex:none;margin-bottom:24px">
@@ -693,20 +669,20 @@
         <div class="card" data-anim style="display:flex;flex-direction:column;justify-content:center">
           <div class="num">CARA MEMBACA HASIL</div>
           <p style="margin-top:10px">Keluaran Sigmoid adalah <b>peluang</b>, bukan vonis. Pasien A mendapat 0,949
-            karena empat faktor berisiko menumpuk; Pasien B hanya 0,044. Keduanya melewati ambang 0,60 dengan
+            karena empat faktor berisiko menumpuk; Pasien B hanya 0,044. Keduanya melewati ambang 0,50 dengan
             arah yang berlawanan, dan keduanya cocok dengan kelas aktualnya.</p>
         </div>
         <div class="card" data-anim style="display:flex;flex-direction:column;justify-content:center">
           <div class="num">ATURAN KEPUTUSAN</div>
-          <p style="margin-top:10px">Binary: <span class="mono hl">p ≥ 0,60</span> → Diabetes.
+          <p style="margin-top:10px">Binary: <span class="mono hl">p ≥ 0,50</span> → Diabetes.
             Multi-class: <span class="mono hl">argmax</span> dari tujuh peluang Softmax.
             Semua contoh berasal dari <b>data uji</b> yang belum pernah dilihat model — bukan data latih.</p>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════ 24 · BAB 4 ══════════════ -->
-    <section class="slide divider" id="s24" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Bab 4 · Kesimpulan" aria-label="Bab 4 Kesimpulan" data-dur="0:04" data-notes="Terakhir, <b>Bab 4</b>. Kami sampaikan kesimpulan dari kedua model.">
+    <!-- ══════════════ 23 · BAB 4 ══════════════ -->
+    <section class="slide divider" id="s23" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Bab 4 · Kesimpulan" aria-label="Bab 4 Kesimpulan" data-dur="0:04" data-notes="Terakhir, <b>Bab 4</b>. Kami sampaikan kesimpulan dari kedua model.">
       <div class="bg" style="background-image:url('assets/img/bg-spiral.png')"></div>
       <div class="veil"></div>
       <div class="wrap">
@@ -717,8 +693,8 @@
       </div>
     </section>
 
-    <!-- ══════════════ 25 · KESIMPULAN ══════════════ -->
-    <section class="slide" id="s25" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Kesimpulan & Perbandingan" aria-label="Kesimpulan dan perbandingan" data-dur="0:40" data-notes="Ada empat hal yang kami peroleh. Pertama, data biji jauh lebih mudah dipelajari, F1 <b>0,936</b> dibandingkan diabetes 0,463, karena fitur geometrisnya benar-benar memisahkan kelas. Kedua, diabetes sulit: fitur bertumpang tindih, korelasi tertinggi hanya 0,294, dan kelasnya timpang. Ketiga, kunci bukan menambah layer, melainkan class weight dan pemilihan ambang yang menaikkan recall dari 0,1382 ke 0,814. Keempat, hasilnya setara dengan regresi logistik dan gradient boosting, jadi keunggulannya bukan arsitektur. Setelah 13,47 persen duplikat dibuang pun skornya tetap, jadi bukan efek duplikat. Demikian presentasi kami, terima kasih.">
+    <!-- ══════════════ 24 · KESIMPULAN ══════════════ -->
+    <section class="slide" id="s24" data-chapter="4" data-chapter-name="Kesimpulan" data-title="Kesimpulan & Perbandingan" aria-label="Kesimpulan dan perbandingan" data-dur="0:39" data-notes="Ada empat hal yang kami peroleh. Pertama, data biji jauh lebih mudah dipelajari, F1 <b>0,936</b> dibandingkan diabetes 0,463, karena fitur geometrisnya benar-benar memisahkan kelas. Kedua, diabetes sulit: fitur bertumpang tindih, korelasi tertinggi hanya 0,294, dan kelasnya timpang. Ketiga, kunci bukan menambah layer, melainkan bobot kelas yang menaikkan recall dari 0,1382 ke 0,814. Keempat, hasilnya setara dengan regresi logistik dan gradient boosting, jadi keunggulannya bukan arsitektur. Setelah 13,47 persen duplikat dibuang pun skornya tetap, jadi bukan efek duplikat. Demikian presentasi kami, terima kasih.">
       <div class="head" style="margin-bottom:22px">
         <div class="eyebrow" data-anim>4.1 · Kesimpulan</div>
         <h2 data-anim style="font-size:56px">Kesimpulan &amp; Perbandingan</h2>
@@ -730,8 +706,8 @@
             benar-benar memisahkan kelas, sehingga 7 kelas pun tetap akurat.</li>
           <li><b>Diabetes adalah masalah yang sulit:</b> fitur bertumpang tindih dengan korelasi
             maksimal hanya 0,294, dan rasionya 6 : 1.</li>
-          <li><b>Kunci bukan menambah layer.</b> Perbaikan terbesarnya datang dari class weight dan
-            pemilihan threshold — recall naik dari 0,1382 ke 0,814, sementara arsitektur tetap 3,5 ribu parameter.</li>
+          <li><b>Kunci bukan menambah layer.</b> Perbaikan terbesarnya datang dari class weight —
+            recall naik dari 0,1382 ke 0,814, sementara arsitektur tetap 3,5 ribu parameter.</li>
           <li><b>ANN setara, bukan unggul.</b> Regresi logistik dan gradient boosting mencapai angka yang
             sama pada kedua dataset; selisihnya lebih kecil daripada lebar interval kepercayaan.</li>
           <li><b>Hasil sudah diuji.</b> Setelah 13,47% duplikat dibuang, skor tetap; probabilitas model
@@ -751,7 +727,7 @@
     <div class="right">
       <span id="chapter">Bab –</span>
       <span id="chapterName"></span>
-      <span id="counter">01 / 25</span>
+      <span id="counter">01 / 24</span>
     </div>
   </div>
 
@@ -796,7 +772,7 @@
   <div class="head">
     <span class="label">Catatan Narasi</span>
     <span class="meta">
-      <span id="notesNum">Slide 1 / 25</span>
+      <span id="notesNum">Slide 1 / 24</span>
       <span class="dur" id="notesDur"></span>
       <span><kbd>N</kbd> tutup</span>
     </span>

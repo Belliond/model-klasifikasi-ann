@@ -1,6 +1,6 @@
 # Situs Presentasi — Dimar Famiglia
 
-Dek presentasi berbasis web (25 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
+Dek presentasi berbasis web (24 slide, 16:9) untuk Tugas Besar Inteligensi Buatan.
 Tema gelap navy + cyan, semua angka diambil dari model yang benar-benar dilatih.
 Setiap slide punya **catatan narasi** untuk pembicara.
 
@@ -61,8 +61,8 @@ tidak berefek agar tata letak tidak rusak, dan strip tidak ikut tercetak ke PDF.
 | 1–2 | Sampul, peta presentasi | Pembuka |
 | 3–8 | Bab 1: latar belakang, dua dataset, kualitas data, praproses | (a) Pendahuluan |
 | 9–13 | Bab 2: MLP, aktivasi & loss, Adam/dropout/early stopping, metrik | (b) Landasan Teori |
-| 14–23 | Bab 3: konfigurasi, prosedur latihan, hasil, class weight, PR-AUC, model pembanding, threshold, simulasi | (c) Simulasi & Hasil |
-| 24–25 | Bab 4: kesimpulan dan pembandingan kedua dataset | (d) Kesimpulan |
+| 14–22 | Bab 3: konfigurasi, prosedur latihan, hasil, class weight, PR-AUC, model pembanding, simulasi | (c) Simulasi & Hasil |
+| 23–24 | Bab 4: kesimpulan dan pembandingan kedua dataset | (d) Kesimpulan |
 
 ## Berkas
 
@@ -82,7 +82,7 @@ tidak berefek agar tata letak tidak rusak, dan strip tidak ikut tercetak ke PDF.
 - Catatan narasi disimpan sebagai atribut `data-notes` / `data-dur` di tiap `<section class="slide">`,
   jadi tidak ada berkas terpisah dan tidak ikut tercetak ke PDF.
 - PDF cadangan: `../deliverables/DimarFamiglia_124140020_124140152_124140200_124140212_Presentasi_Web.pdf`
-  (25 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
+  (24 halaman, satu slide per halaman). Bisa dipakai kalau proyektor bermasalah.
 - Menghormati `prefers-reduced-motion`.
 - Di ponsel: posisi tegak menampilkan petunjuk "putar perangkat" karena format 16:9 tidak
   terbaca di layar sempit; posisi mendatar menampilkan dek dengan bilah kontrol dikecilkan
