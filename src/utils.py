@@ -100,7 +100,6 @@ def plot_class_distribution(y, title: str, name: str):
         ax.text(i, c, f"{c:,}", ha="center", va="bottom", fontsize=8)
     save_fig(name, fig)
     plt.show()
-    return fig
 
 
 def plot_training_history(history, name: str = "training_history"):
@@ -129,7 +128,6 @@ def plot_training_history(history, name: str = "training_history"):
     fig.tight_layout()
     save_fig(name, fig)
     plt.show()
-    return fig
 
 
 def plot_confusion_matrix(y_true, y_pred, labels=None, name="confusion_matrix",
@@ -143,7 +141,6 @@ def plot_confusion_matrix(y_true, y_pred, labels=None, name="confusion_matrix",
     plt.xticks(rotation=45, ha="right")
     save_fig(name, fig)
     plt.show()
-    return fig
 
 
 # --------------------------------------------------------------------------
