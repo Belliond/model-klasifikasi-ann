@@ -11,10 +11,8 @@ diamati secara lebih menyeluruh.
 
 Seluruh dataset yang disediakan berbentuk **data tabular** (data tersusun dalam baris
 dan kolom), bukan data gambar. Karena itu arsitektur yang digunakan adalah
-*Multilayer Perceptron* (MLP) dengan layer `Dense`. Arsitektur *Convolutional Neural
-Network* (CNN) tidak digunakan karena CNN dirancang untuk mengekstraksi pola spasial
-dari data berbentuk grid seperti piksel gambar, sedangkan pada dataset ini fitur sudah
-berupa nilai numerik yang telah diekstraksi sebelumnya.
+*Multilayer Perceptron* (MLP) dengan layer `Dense`, yang bekerja langsung pada vektor
+fitur numerik yang telah diekstraksi sebelumnya.
 
 ### 1.1.1. Dataset Binary-class: CDC Diabetes Health Indicators
 
