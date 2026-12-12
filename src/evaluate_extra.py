@@ -6,7 +6,9 @@ Mengisi celah metodologis:
   3. Metrik per kelas (7 kelas Dry Bean, 2 kelas Diabetes)
   4. Model pembanding: regresi logistik, pohon keputusan, gradient boosting
   5. Kebocoran duplikat: baris uji yang punya kembaran identik di data latih
-  6. Kalibrasi probabilitas (Brier, ECE) dan stabilitas ambang 0,60 vs 0,67
+  6. Kalibrasi probabilitas (Brier, ECE) dengan Platt scaling
+
+Seluruh metrik ambang memakai 0,50 (nilai default sigmoid).
 
 Memakai model & scaler yang sudah tersimpan, jadi tidak ada pelatihan ulang
 untuk model utama. Hasil ditulis ke output/reports/metrics_extra.json.
@@ -148,7 +150,6 @@ print("Bootstrap metrik utama ...")
 prev = float(yb_te.mean())
 ap_b = float(average_precision_score(yb_te, pb))
 roc_b = float(roc_auc_score(yb_te, pb))
-s60 = binary_scores(yb_te.values, pb, 0.60)
 s50 = binary_scores(yb_te.values, pb, 0.50)
 
 binary = {
@@ -160,20 +161,16 @@ binary = {
     "ambang": {
         "0.50": {**{k: float(v) for k, v in s50.items()},
                  "ci": boot_binary(yb_te.values, pb, 0.50)},
-        "0.60": {**{k: float(v) for k, v in s60.items()},
-                 "ci": boot_binary(yb_te.values, pb, 0.60)},
-        "0.65": {**{k: float(v) for k, v in binary_scores(yb_te.values, pb, 0.65).items()},
-                 "ci": boot_binary(yb_te.values, pb, 0.65)},
     },
-    "lift_precision_0_60": float(s60["precision"] / prev),
+    "lift_precision_0_50": float(s50["precision"] / prev),
     "brier": float(brier_score_loss(yb_te, pb)),
     "ece": ece(yb_te.values, pb),
     "n_uji": int(len(yb_te)),
 }
 binary["npenderita"] = int(yb_te.sum())
-binary["terdeteksi"] = int(((pb >= 0.60) & (yb_te.values == 1)).sum())
+binary["terdeteksi"] = int(((pb >= 0.50) & (yb_te.values == 1)).sum())
 binary["terlewat"] = binary["npenderita"] - binary["terdeteksi"]
-binary["alarm_palsu"] = int(((pb >= 0.60) & (yb_te.values == 0)).sum())
+binary["alarm_palsu"] = int(((pb >= 0.50) & (yb_te.values == 0)).sum())
 
 p_m, r_m, f_m, sup = precision_recall_fscore_support(
     ym_te, pm.argmax(1), labels=range(len(le.classes_)), zero_division=0)
@@ -198,9 +195,6 @@ print("Melatih model pembanding (logistik, pohon, gradient boosting) ...")
 def compare_binary():
     rows = [{"model": "ANN (ambang 0,50)", "keluarga": "ANN",
              **{k: float(v) for k, v in s50.items()},
-             "pr_auc": ap_b, "roc_auc": roc_b},
-            {"model": "ANN (ambang 0,60)", "keluarga": "ANN",
-             **{k: float(v) for k, v in s60.items()},
              "pr_auc": ap_b, "roc_auc": roc_b}]
 
     defs = [
@@ -284,8 +278,6 @@ kalibrasi = {
     "rata_probabilitas": float(pb.mean()),
     "rasio_aktual": float(yb_te.mean()),
 }
-# nilai probabilitas terkalibrasi pada titik potong 0,60 versi belum terkalibrasi
-kalibrasi["ambang_setara_0_60"] = float(np.quantile(p_cal, float((pb < 0.60).mean())))
 
 result = {
     "binary": binary,
@@ -303,13 +295,13 @@ print("=== BINARY (diabetes) ===")
 print("prevalensi %.4f | mayoritas %.4f" % (prev, binary["mayoritas_accuracy"]))
 print("PR-AUC %.4f  CI [%.4f, %.4f]" % (
     ap_b, binary["pr_auc_ci"][0], binary["pr_auc_ci"][1]))
-for th in ("0.50", "0.60", "0.65"):
+for th in ("0.50",):
     m = binary["ambang"][th]
     print("%s: acc %.4f [%.4f,%.4f] | prec %.4f [%.4f,%.4f] | rec %.4f [%.4f,%.4f] | f1 %.4f [%.4f,%.4f]" % (
         th, m["accuracy"], *m["ci"]["accuracy"], m["precision"], *m["ci"]["precision"],
         m["recall"], *m["ci"]["recall"], m["f1"], *m["ci"]["f1"]))
-print("lift precision @0,60 = %.2fx | Brier %.4f | ECE %.4f" % (
-    binary["lift_precision_0_60"], binary["brier"], binary["ece"]))
+print("lift precision @0,50 = %.2fx | Brier %.4f | ECE %.4f" % (
+    binary["lift_precision_0_50"], binary["brier"], binary["ece"]))
 print("penderita %d | terdeteksi %d | terlewat %d | alarm palsu %d" % (
     binary["npenderita"], binary["terdeteksi"], binary["terlewat"], binary["alarm_palsu"]))
 

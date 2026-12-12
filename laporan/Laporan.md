@@ -840,7 +840,7 @@ Model mencapai akurasi **92,40%**, yang berarti dari 2.723 data uji, sebanyak 2.
 berhasil diklasifikasikan dengan benar.
 
 Dengan *bootstrap* 1.000 resampel, interval kepercayaan 95% untuk accuracy adalah
-**[0,9137; 0,9335]** dan untuk F1-score macro **[0,9265; 0,9440]**. Lebar interval sekitar
+**[0,9130; 0,9339]** dan untuk F1-score macro **[0,9264; 0,9438]**. Lebar interval sekitar
 dua poin persen tersebut berasal dari ukuran data uji yang hanya 2.723 baris. Seluruh
 angka pada tabel di atas berada di dalam rentang tersebut, sehingga nilai titik tunggal
 tidak boleh ditafsirkan lebih presisi daripada rentangnya.
@@ -984,8 +984,8 @@ sampel lain, dilakukan *bootstrap* 1.000 resampel pada data uji.
 
 | Metrik | Nilai | Interval kepercayaan 95% |
 |---|---|---|
-| Accuracy | 0,9240 | [0,9137; 0,9335] |
-| F1-score (macro) | 0,9357 | [0,9265; 0,9440] |
+| Accuracy | 0,9240 | [0,9130; 0,9339] |
+| F1-score (macro) | 0,9357 | [0,9264; 0,9438] |
 
 Dua hal dapat dibaca dari kedua tabel tersebut.
 
@@ -1152,8 +1152,8 @@ menyesatkan.
 
 | Aspek | Dry Bean (multi-class) | CDC Diabetes (binary) |
 |---|---|---|
-| Accuracy | 0,9240 [0,9137; 0,9335] | 0,7087 [0,7047; 0,7127] |
-| F1-score | 0,9357 (macro) [0,9265; 0,9440] | 0,4377 |
+| Accuracy | 0,9240 [0,9130; 0,9339] | 0,7087 [0,7047; 0,7127] |
+| F1-score | 0,9357 (macro) [0,9264; 0,9438] | 0,4377 |
 | ROC-AUC | 0,9956 (OvR) | 0,8261 |
 | PR-AUC | 0,9815 | 0,4181 [0,4083; 0,4284] |
 | Jumlah kelas | 7 | 2 |
@@ -1263,7 +1263,7 @@ hampir tiga kali lipat proporsi penderita sebenarnya (0,1393), dengan ECE 0,2382
 Nilai probabilitas hanya dapat dipakai sebagai peringkat sebelum dikalibrasi.
 
 **11. Ketidakpastian hasil telah diukur.** Interval kepercayaan 95% untuk accuracy model
-multi-class adalah [0,9137; 0,9335] dan untuk F1-score macro [0,9265; 0,9440]. Pada model
+multi-class adalah [0,9130; 0,9339] dan untuk F1-score macro [0,9264; 0,9438]. Pada model
 binary, interval accuracy [0,7047; 0,7127] dan F1-score [0,4297; 0,4451]. Seluruh
 perbandingan antar konfigurasi pada laporan ini ditafsirkan dengan memperhatikan lebar
 interval tersebut.
