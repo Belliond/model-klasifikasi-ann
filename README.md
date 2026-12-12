@@ -575,6 +575,27 @@ Berguna untuk memastikan dataset terbaca sebelum mulai eksperimen.
 python src\smoke_test.py
 ```
 
+### `src/evaluate_extra.py` — evaluasi tambahan
+
+Menghitung PR-AUC, lift, interval kepercayaan bootstrap, metrik per kelas, model
+pembanding (regresi logistik, pohon keputusan, gradient boosting), tumpang tindih
+duplikat, dan kalibrasi. Memakai model serta scaler yang sudah tersimpan, jadi tidak ada
+pelatihan ulang model utama. Hasil ditulis ke `output/reports/metrics_extra.json`.
+
+```powershell
+python src\evaluate_extra.py
+```
+
+### `src/evaluate_dedup.py` — uji kebocoran duplikat
+
+Membuang seluruh baris duplikat dari dataset binary, melatih ulang model dengan
+konfigurasi yang sama, lalu membandingkan hasilnya. Hasil ditulis ke
+`output/reports/metrics_dedup.json`.
+
+```powershell
+python src\evaluate_dedup.py
+```
+
 ### `docs/PANDUAN_ENVIRONMENT.md`
 
 Panduan teknis environment: daftar package + versi, catatan GPU, dan troubleshooting.

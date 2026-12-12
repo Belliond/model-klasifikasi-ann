@@ -499,6 +499,49 @@ Nilai 1,0 menyatakan pemisahan sempurna, sedangkan 0,5 menyatakan performa setar
 tebakan acak. Berbeda dengan metrik lain, ROC-AUC tidak bergantung pada pemilihan
 threshold tertentu, sehingga cocok digunakan pada data yang tidak seimbang.
 
+**PR-AUC** (*area under the precision-recall curve*) atau *average precision* mengukur
+kualitas model dengan cara menjumlahkan precision pada setiap kenaikan recall:
+
+$$\text{AP} = \sum_{n} \left( R_n - R_{n-1} \right) P_n$$
+
+Pada data yang sangat tidak seimbang, ROC-AUC cenderung memberi kesan performa lebih
+baik daripada kenyataannya, karena sumbu *false positive rate* dibagi dengan jumlah
+negatif yang sangat besar. PR-AUC tidak memiliki kelemahan tersebut: kurvanya dibangun
+langsung dari precision dan recall kelas positif. Garis dasar PR-AUC bukan 0,5 melainkan
+proporsi kelas positif pada data (*prevalence*), sehingga model yang berguna harus
+berada jauh di atas nilai tersebut.
+
+**Lift** menyatakan berapa kali lipat precision model dibandingkan pemilihan acak:
+
+$$\text{Lift} = \frac{\text{Precision}}{\text{Prevalence}}$$
+
+Lift bernilai 1,0 apabila model tidak lebih baik daripada menebak sebanding proporsi
+kelas. Nilai lift lebih mudah ditafsirkan secara praktis daripada precision, karena
+sudah memperhitungkan seberapa langka kelas positif pada data.
+
+**Brier score** mengukur ketepatan nilai probabilitas, bukan hanya urutannya:
+
+$$\text{Brier} = \frac{1}{N} \sum_{i=1}^{N} \left( p_i - y_i \right)^2$$
+
+Nilai 0 menyatakan probabilitas yang sempurna. **Expected Calibration Error (ECE)**
+membandingkan rata-rata keyakinan model dengan proporsi positif nyata pada setiap
+selang probabilitas:
+
+$$\text{ECE} = \sum_{b=1}^{B} \frac{n_b}{N} \left| \text{acc}(b) - \text{conf}(b) \right|$$
+
+Model yang terkalibrasi baik memiliki ECE mendekati 0. Apabila rata-rata probabilitas
+keluaran jauh lebih tinggi daripada proporsi positif sebenarnya, model disebut
+*overconfident*: probabilitasnya dapat dipakai untuk mengurutkan data, tetapi tidak dapat
+ditafsirkan sebagai risiko sesungguhnya. Kalibrasi dapat diperbaiki dengan *Platt
+scaling*, yaitu regresi logistik satu dimensi yang dilatih pada data validasi untuk
+memetakan probabilitas mentah menjadi probabilitas terkalibrasi.
+
+**Interval kepercayaan bootstrap** dipakai untuk mengukur ketidakpastian setiap metrik.
+Data uji diambil ulang secara acak *with replacement* sebanyak 1.000 kali, metrik dihitung
+pada setiap resampel, lalu diambil persentil ke-2,5 dan ke-97,5 sebagai batas bawah dan
+batas atas interval kepercayaan 95%. Metode ini tidak mengasumsikan bentuk distribusi
+tertentu dan hanya memerlukan satu model yang sudah terlatih.
+
 Pada kasus multi-class, digunakan rata-rata **macro**, yaitu rata-rata skor setiap
 kelas tanpa mempertimbangkan jumlah sampel per kelas. Pendekatan ini lebih jujur
 dibandingkan rata-rata *weighted* pada data tidak seimbang, karena kelas kecil seperti
@@ -620,6 +663,32 @@ agar hasil evaluasi akhir pada data uji tetap jujur: apabila threshold dipilih
 berdasarkan data uji, maka data uji telah ikut berperan dalam proses pengambilan
 keputusan, sehingga hasil evaluasinya tidak lagi mencerminkan performa pada data yang
 benar-benar belum pernah dilihat.
+
+Empat skenario berikutnya dijalankan sebagai pemeriksaan tambahan atas hasil utama.
+Skenario D sampai G memakai model dan scaler yang sudah tersimpan, kecuali Skenario F
+yang memang memerlukan pelatihan ulang.
+
+**Skenario D — Analisis PR-AUC dan lift.** Model binary yang sama dievaluasi dengan
+PR-AUC dan lift, dua metrik yang lebih sesuai untuk kelas timpang daripada ROC-AUC.
+Tidak ada pelatihan ulang.
+
+**Skenario E — Perbandingan dengan model pembanding.** Regresi logistik, pohon keputusan
+(`max_depth=10`), dan *gradient boosting* (`HistGradientBoostingClassifier`, 200 iterasi)
+dilatih pada pembagian data, scaler, dan bobot kelas yang sama persis dengan model ANN.
+Tujuannya menguji apakah arsitektur ANN benar-benar memberi keunggulan dibandingkan model
+yang lebih sederhana. Ketiga pembanding dipilih karena tidak memerlukan pustaka tambahan
+di luar `scikit-learn` dan mewakili tiga keluarga model berbeda: linear, pohon tunggal,
+dan ansambel pohon.
+
+**Skenario F — Pemeriksaan kebocoran duplikat.** Seluruh baris duplikat identik dibuang
+dari dataset binary sebelum pembagian data, lalu model dilatih ulang dengan konfigurasi
+yang sama. Perbandingan hasil sebelum dan sesudah pembersihan menguji apakah skor tinggi
+hanya muncul karena data uji memuat baris yang sama dengan data latih.
+
+**Skenario G — Kalibrasi probabilitas.** Probabilitas keluaran model binary diperiksa
+dengan Brier score dan ECE, kemudian dikalibrasi dengan *Platt scaling* yang dilatih pada
+data validasi. Tujuannya menilai apakah nilai probabilitas dapat ditafsirkan sebagai
+risiko, bukan hanya sebagai peringkat.
 
 \newpage
 
@@ -812,9 +881,16 @@ tujuh nilai keluaran softmax.
 | Recall (macro) | 0,9339 |
 | F1-score (macro) | 0,9357 |
 | ROC-AUC (OvR, macro) | 0,9956 |
+| PR-AUC (macro) | 0,9815 |
 
 Model mencapai akurasi **92,40%**, yang berarti dari 2.723 data uji, sebanyak 2.516 data
 berhasil diklasifikasikan dengan benar.
+
+Dengan *bootstrap* 1.000 resampel, interval kepercayaan 95% untuk accuracy adalah
+**[0,9137; 0,9335]** dan untuk F1-score macro **[0,9265; 0,9440]**. Lebar interval sekitar
+dua poin persen tersebut berasal dari ukuran data uji yang hanya 2.723 baris. Seluruh
+angka pada tabel di atas berada di dalam rentang tersebut, sehingga nilai titik tunggal
+tidak boleh ditafsirkan lebih presisi daripada rentangnya.
 
 **Metrik per kelas:**
 
@@ -887,6 +963,13 @@ pemilihan threshold lain dibahas pada Bab 3.2.3.
 | Recall | 0,8137 |
 | F1-score | 0,4377 |
 | ROC-AUC | 0,8261 |
+| PR-AUC | 0,4181 |
+
+Interval kepercayaan 95% pada data uji 50.736 baris: accuracy **[0,7047; 0,7127]**,
+precision **[0,2927; 0,3057]**, recall **[0,8039; 0,8229]**, F1-score **[0,4297; 0,4451]**,
+dan PR-AUC **[0,4083; 0,4284]**. Rentangnya lebih sempit daripada dataset Dry Bean karena
+jumlah data uji jauh lebih besar. Pembahasan PR-AUC dan lift sebagai metrik utama untuk
+kelas timpang ada pada Bab 3.2.5.
 
 **Metrik per kelas:**
 
@@ -926,11 +1009,12 @@ lolos. Strategi ini konsisten dengan prinsip skrining kesehatan: lebih baik mela
 pemeriksaan lanjutan terhadap orang sehat daripada melewatkan seorang penderita
 diabetes.
 
-**ROC-AUC sebesar 0,8261** merupakan metrik yang paling jujur untuk menilai model ini.
-Berbeda dengan accuracy, precision, atau recall yang bergantung pada pemilihan threshold
-0,5, ROC-AUC mengukur kemampuan model membedakan kedua kelas pada seluruh rentang
-threshold yang mungkin. Nilai 0,8261 menunjukkan bahwa model memiliki daya pembeda yang
-cukup baik, jauh di atas tebakan acak (0,5).
+**ROC-AUC sebesar 0,8261** mengukur daya pembeda model pada seluruh rentang threshold,
+sehingga tidak terpengaruh oleh pemilihan threshold 0,5. Nilai tersebut jauh di atas
+tebakan acak (0,5). Namun ROC-AUC tetap terlalu murah hati pada data timpang, karena
+sumbu *false positive rate* dibagi dengan 43.667 baris negatif, sehingga kesalahan pada
+kelas minoritas nyaris tidak terlihat. Metrik yang lebih sesuai untuk kondisi ini adalah
+PR-AUC, yang dibahas pada Bab 3.2.5.
 
 ### 3.2.3. Pengaruh Threshold terhadap Hasil Pengujian
 
@@ -991,6 +1075,19 @@ kritis: penderita yang lolos (false negative) akan kehilangan kesempatan mempero
 penanganan dini. Threshold 0,60 memberi keseimbangan yang lebih baik antara mengurangi
 alarm palsu dan tetap mendeteksi sebagian besar penderita.
 
+Secara statistik, perbedaan F1-score antara kedua threshold tersebut memang tidak dapat
+dibedakan. Interval kepercayaan 95% F1-score pada threshold 0,60 adalah
+**[0,4556; 0,4723]**, sedangkan pada threshold 0,65 adalah **[0,4564; 0,4738]**; kedua
+rentang bertumpang tindih hampir seluruhnya (Bab 3.2.4). Argumentasi "F1-score 0,65 lebih
+tinggi" karena itu tidak dapat dipertahankan. Pemilihan 0,60 dinyatakan sebagai
+**kebijakan biaya**, bukan sebagai hasil optimasi angka: pada titik itu setiap tambahan
+satu poin recall masih dianggap sepadan dengan tambahan alarm palsu yang ditimbulkannya,
+sedangkan pada 0,65 tambahan tersebut sudah tidak sepadan karena 40,5% penderita lolos.
+Pernyataan ini juga sejalan dengan sifat probabilitas model yang belum terkalibrasi
+(Bab 3.2.8): angka 0,60 adalah tombol kebijakan, bukan pernyataan bahwa risiko seorang
+pasien 60%. Nilai tersebut baru dapat ditafsirkan sebagai risiko setelah dikalibrasi,
+dan pada skala terkalibrasi ambang 0,60 setara dengan risiko sekitar 19,55%.
+
 Sebagai perbandingan, threshold default 0,5 memang memberi recall tertinggi (0,8137),
 tetapi accuracy-nya hanya 0,7087 dan precision 0,2993. Pada threshold tersebut, sekitar
 tujuh dari sepuluh orang yang dinyatakan berisiko ternyata sehat, sehingga beban
@@ -1001,16 +1098,213 @@ Keputusan ini menunjukkan bahwa pemilihan threshold bukan semata-mata persoalan
 mengoptimalkan satu angka, melainkan bergantung pada **biaya relatif dari setiap jenis
 kesalahan** dalam konteks permasalahan yang dihadapi.
 
-### 3.2.4. Analisis Perbandingan Kedua Dataset
+### 3.2.4. Interval Kepercayaan dan Ketidakpastian Hasil
+
+Seluruh angka pada Bab 3.2.1 sampai 3.2.3 berasal dari satu kali pembagian data. Untuk
+mengetahui seberapa besar angka tersebut dapat berubah apabila data uji diambil dari
+sampel lain, dilakukan *bootstrap* 1.000 resampel pada data uji.
+
+**Model binary (50.736 data uji):**
+
+| Threshold | Accuracy | Precision | Recall | F1-score |
+|---|---|---|---|---|
+| 0,50 | 0,7087 [0,7047; 0,7127] | 0,2993 [0,2927; 0,3057] | 0,8137 [0,8039; 0,8229] | 0,4377 [0,4297; 0,4451] |
+| **0,60** | **0,7841 [0,7807; 0,7876]** | **0,3544 [0,3467; 0,3624]** | **0,6687 [0,6581; 0,6806]** | **0,4633 [0,4556; 0,4723]** |
+| 0,65 | 0,8093 [0,8058; 0,8126] | 0,3817 [0,3725; 0,3907] | 0,5947 [0,5835; 0,6051] | 0,4650 [0,4564; 0,4738] |
+
+**Model multi-class (2.723 data uji):**
+
+| Metrik | Nilai | Interval kepercayaan 95% |
+|---|---|---|
+| Accuracy | 0,9240 | [0,9137; 0,9335] |
+| F1-score (macro) | 0,9357 | [0,9265; 0,9440] |
+
+Tiga hal dapat dibaca dari kedua tabel tersebut.
+
+**Angka titik tunggal terlalu presisi untuk ditafsirkan.** Accuracy model multi-class
+0,9240 bukan berarti performanya tepat 92,40%, melainkan berada di sekitar 91,4% sampai
+93,4% apabila data uji diambil dari sampel lain. Selisih antar konfigurasi yang lebih
+kecil daripada lebar interval tidak dapat dianggap sebagai perbedaan nyata.
+
+**Threshold 0,60 dan 0,65 tidak dapat dibedakan.** Interval F1-score keduanya
+bertumpang tindih hampir seluruhnya, sehingga keduanya setara secara statistik.
+Sebaliknya, penurunan recall dari 0,6687 ke 0,5947 berada di luar rentang kebetulan
+sampling: batas atas interval threshold 0,65 (0,6051) masih di bawah batas bawah interval
+threshold 0,60 (0,6581). Perbedaan yang nyata terletak pada recall, bukan pada F1-score.
+Temuan ini yang menjadi dasar perumusan pemilihan threshold sebagai kebijakan biaya pada
+Bab 3.2.3.
+
+**Interval yang sempit bukan jaminan model stabil.** *Bootstrap* hanya mengukur variasi
+akibat pemilihan sampel uji. Ia tidak mengukur variasi akibat inisialisasi bobot dan
+urutan data latih, karena model tidak dilatih ulang pada setiap resampel. Variasi
+pelatihan tersebut diperiksa secara terpisah melalui pelatihan ulang pada Bab 3.2.7.
+
+### 3.2.5. PR-AUC dan Lift pada Data Tidak Seimbang
+
+Prevalensi diabetes pada data uji adalah **13,93%**, sehingga garis dasar PR-AUC bukan
+0,5 melainkan 0,1393. Model memperoleh **PR-AUC 0,4181 [0,4083; 0,4284]**, yaitu sekitar
+**tiga kali** garis dasar tersebut. Dengan threshold 0,60, precision 0,3544 dibandingkan
+prevalensi 0,1393 menghasilkan **lift 2,54 kali**: orang yang ditandai model memiliki
+kemungkinan diabetes sekitar 2,5 kali lebih besar daripada orang yang dipilih acak dari
+populasi yang sama.
+
+PR-AUC memberi gambaran yang jauh lebih jujur daripada ROC-AUC. Pada ROC-AUC, nilai
+0,8261 terlihat hampir setara dengan model yang sangat baik, padahal pada kenyataannya
+masih terdapat 8.611 alarm palsu dan 2.342 penderita yang terlewat. Ringkasan seluruh
+konsekuensi praktis pada threshold 0,60:
+
+| Kelompok | Jumlah |
+|---|---|
+| Penderita pada data uji | 7.069 |
+| Penderita terdeteksi | 4.727 (66,87%) |
+| Penderita terlewat | 2.342 (33,13%) |
+| Alarm palsu | 8.611 |
+
+Setiap satu penderita yang berhasil ditangkap memerlukan sekitar 1,8 alarm palsu
+(8.611 dibagi 4.727). Angka ini dapat langsung dipakai untuk menghitung beban pemeriksaan
+lanjutan apabila model diterapkan pada populasi nyata. Model layak dipakai sebagai alat
+penyaring awal (*triage*), tetapi tidak layak dipakai sebagai alat diagnosis: satu dari
+tiga penderita tetap lolos.
+
+Pada dataset Dry Bean, PR-AUC macro 0,9815 dengan garis dasar sekitar 1/7 = 0,1429.
+Kelas yang seimbang membuat PR-AUC dan ROC-AUC hampir sejalan, sehingga kesenjangan
+keduanya di dataset diabetes bukan berasal dari kualitas model, melainkan dari sifat
+kelas yang timpang.
+
+### 3.2.6. Perbandingan dengan Model Pembanding
+
+Model ANN dibandingkan dengan tiga model dari keluarga berbeda pada pembagian data,
+scaler, dan bobot kelas yang sama. Seluruh model dievaluasi pada data uji yang sama.
+
+**Dataset binary (threshold 0,50 untuk semua model):**
+
+| Model                | Accuracy | Precision | Recall | F1     | PR     | ROC    |
+|:---------------------|---------:|----------:|-------:|-------:|-------:|-------:|
+| ANN | 0,7087 | 0,2993 | 0,8137 | 0,4377 | 0,4181 | 0,8261 |
+| ANN, ambang 0,60 | 0,7841 | 0,3544 | 0,6687 | 0,4633 | 0,4181 | 0,8261 |
+| Logistik | 0,7315 | 0,3107 | 0,7611 | 0,4413 | 0,3926 | 0,8196 |
+| Pohon $d$=10 | 0,7040 | 0,2917 | 0,7872 | 0,4256 | 0,3925 | 0,8061 |
+| HistGB | 0,7186 | 0,3049 | 0,7971 | 0,4411 | **0,4231** | **0,8269** |
+
+Keterangan: PR = PR-AUC; ROC = ROC-AUC; Logistik = regresi logistik dengan
+`class_weight=balanced`; Pohon $d$=10 = pohon keputusan dengan kedalaman maksimum 10;
+HistGB = gradient boosting (`HistGradientBoostingClassifier`, 200 iterasi).
+
+**Dataset multi-class:**
+
+| Model | Accuracy | F1 (macro) | PR-AUC | ROC-AUC (OvR) |
+|---|---|---|---|---|
+| ANN (64--32) | **0,9240** | **0,9357** | 0,9815 | 0,9956 |
+| Regresi logistik | 0,9214 | 0,9335 | 0,9788 | 0,9948 |
+| Pohon keputusan (kedalaman 10) | 0,9071 | 0,9208 | 0,8988 | 0,9680 |
+| Gradient boosting (HistGB) | 0,9221 | 0,9344 | **0,9802** | 0,9951 |
+
+Hasil ini mengubah kesimpulan yang dapat diambil secara jujur.
+
+**ANN tidak unggul secara arsitektur pada data tabular.** Pada dataset binary dengan
+threshold yang sama (0,50), F1-score ANN 0,4377 justru berada di bawah regresi logistik
+(0,4413) dan gradient boosting (0,4411). PR-AUC ANN 0,4181 berada di bawah gradient
+boosting (0,4231), dan ROC-AUC keduanya berbeda 0,0008. Seluruh selisih tersebut jauh
+lebih kecil daripada lebar interval kepercayaan (Bab 3.2.4), sehingga keempat model dapat
+dinyatakan setara pada dataset ini. Pada dataset Dry Bean, ANN unggul 0,0022 atas regresi
+logistik dan 0,0013 atas gradient boosting, juga di dalam rentang kebetulan sampling.
+
+**Perbaikan performa berasal dari penanganan data, bukan dari kedalaman jaringan.**
+Model yang sama tanpa bobot kelas memperoleh recall 0,1382; dengan bobot kelas recall
+naik menjadi 0,8137. Perubahan sebesar 67,55 poin persen itu berasal dari satu baris
+`class_weight`, bukan dari penambahan layer. Sementara itu, perubahan arsitektur hanya
+menggeser performa 0,40 poin persen (Bab 3.1.4). Temuan ini konsisten dengan literatur
+yang menyatakan bahwa pada data tabular, ansambel pohon sering menyamai atau mengungguli
+jaringan saraf, dan bahwa kualitas fitur serta penanganan ketidakseimbangan lebih
+menentukan daripada kapasitas model.
+
+**ANN tetap relevan sebagai objek kajian tugas.** Pemilihan ANN bukan karena ia model
+terbaik untuk data tabular, melainkan karena tugas ini mengkaji ANN. Perbandingan di atas
+memberi konteks yang jujur: ANN mencapai performa setara dengan model standar pada kedua
+dataset, sehingga implementasinya dapat dinyatakan benar. Klaim yang tidak dapat
+dipertahankan adalah bahwa ANN lebih unggul daripada model lain pada data ini.
+
+### 3.2.7. Pemeriksaan Kebocoran Duplikat
+
+Dataset CDC Diabetes memuat **24.206 baris duplikat identik** dari 253.680 baris. Karena
+pembagian data dilakukan secara acak, sebagian baris uji memiliki kembaran identik di
+data latih: **6.836 dari 50.736 baris uji (13,47%)**. Kondisi ini berpotensi membuat skor
+terlihat lebih baik daripada kemampuan generalisasi sebenarnya.
+
+Untuk mengujinya, seluruh baris duplikat dibuang sebelum pembagian data, lalu model
+dilatih ulang dengan konfigurasi identik. Data menyusut menjadi 229.474 baris, dengan
+183.579 baris latih dan 45.895 baris uji.
+
+| Aspek | Model asli | Setelah duplikat dibuang |
+|---|---|---|
+| Baris dataset | 253.680 | 229.474 |
+| Baris uji | 50.736 | 45.895 |
+| Prevalensi kelas positif | 0,1393 | 0,1529 |
+| PR-AUC | 0,4181 | **0,4423** |
+| ROC-AUC | 0,8261 | 0,8185 |
+| F1-score (threshold 0,50) | 0,4377 | 0,4499 |
+| F1-score (threshold 0,60) | 0,4633 | **0,4738** |
+| Threshold terbaik pada data uji | 0,67 | 0,62 |
+
+Skor tidak turun setelah duplikat dibuang. PR-AUC dan F1-score justru sedikit naik,
+sedangkan ROC-AUC sedikit turun; ketiganya berada dalam rentang variasi yang wajar.
+Kesimpulan yang dapat diambil: **kebocoran duplikat tidak menggelembungkan hasil** pada
+dataset ini. Keputusan mempertahankan duplikat dengan alasan bahwa data berasal dari
+kuesioner populasi tidak merusak keabsahan evaluasi.
+
+Dua catatan perlu disertakan. Pertama, prevalensi naik dari 0,1393 menjadi 0,1529 karena
+duplikat paling banyak berasal dari kelas mayoritas, sehingga komposisi data setelah
+pembersihan berbeda. Kedua, pelatihan ulang hanya dilakukan satu kali; perbedaan kecil
+antara kedua kolom dapat berasal dari inisialisasi bobot, bukan dari pembersihan
+duplikat. Yang dapat dipastikan adalah tidak adanya penurunan skor yang besar, bukan
+kesetaraan yang presisi.
+
+Pemeriksaan yang sama pada dataset Dry Bean tidak dilakukan karena tumpang tindihnya
+sangat kecil: 23 dari 2.723 baris uji (0,84%), dengan total 68 baris duplikat pada
+seluruh dataset.
+
+### 3.2.8. Kalibrasi Probabilitas
+
+Model binary dilatih tanpa fungsi kerugian yang mendorong kalibrasi, sehingga nilai
+keluarannya perlu diperiksa sebelum ditafsirkan sebagai probabilitas.
+
+| Ukuran | Sebelum kalibrasi | Setelah *Platt scaling* |
+|---|---|---|
+| Rata-rata probabilitas keluaran | 0,3776 | -- |
+| Proporsi penderita sebenarnya | 0,1393 | -- |
+| Brier score | 0,1780 | **0,0977** |
+| Expected Calibration Error | 0,2382 | **0,0034** |
+
+Rata-rata probabilitas keluaran model adalah 0,3776, sedangkan proporsi penderita
+sebenarnya hanya 0,1393. Model memberi skor hampir **2,71 kali** lebih tinggi daripada
+kenyataan, sehingga bersifat *overconfident*. ECE 0,2382 memperkuat temuan tersebut:
+selisih rata-rata antara keyakinan dan akurasi nyata mencapai 23,82 poin persen.
+
+Setelah *Platt scaling* dilatih pada data validasi, Brier score turun dari 0,1780 menjadi
+0,0977 dan ECE turun menjadi 0,0034. Kalibrasi tidak mengubah urutan prediksi karena
+bersifat monoton, sehingga ROC-AUC dan PR-AUC tidak berubah. Yang berubah adalah makna
+angka: pada skala terkalibrasi, threshold 0,60 setara dengan risiko sekitar **19,55%**,
+bukan 60%.
+
+Konsekuensinya untuk penggunaan model ada dua. Untuk keperluan skrining, keluaran model
+cukup dipakai sebagai peringkat dan threshold sebagai tombol kebijakan, sehingga
+kalibrasi tidak wajib. Untuk keperluan menampilkan risiko kepada pasien atau tenaga
+medis, kalibrasi wajib dilakukan lebih dahulu agar angka yang ditampilkan tidak
+menyesatkan.
+
+### 3.2.9. Analisis Perbandingan Kedua Dataset
 
 | Aspek | Dry Bean (multi-class) | CDC Diabetes (binary) |
 |---|---|---|
-| Accuracy | 0,9240 | 0,7087 |
-| F1-score | 0,9357 (macro) | 0,4377 |
+| Accuracy | 0,9240 [0,9137; 0,9335] | 0,7087 [0,7047; 0,7127] |
+| F1-score | 0,9357 (macro) [0,9265; 0,9440] | 0,4377 |
 | ROC-AUC | 0,9956 (OvR) | 0,8261 |
+| PR-AUC | 0,9815 | 0,4181 [0,4083; 0,4284] |
 | Jumlah kelas | 7 | 2 |
+| Garis dasar kelas | 1/7 = 0,1429 | 0,1393 |
 | Kesulitan utama | Tumpang tindih SIRA--DERMASON | Ketidakseimbangan kelas dan fitur tumpang tindih |
 | Faktor penentu performa | Kualitas ciri geometris | Kualitas indikator kesehatan |
+| Selisih terhadap model pembanding terbaik | ANN unggul 0,0013 (gradient boosting) | ANN tertinggal 0,0050 pada PR-AUC (gradient boosting) |
 
 Perbedaan performa yang mencolok antara kedua model bukan disebabkan oleh kualitas
 implementasi ANN yang berbeda, melainkan oleh sifat data yang dihadapi.
@@ -1034,6 +1328,14 @@ Hal ini diperkuat oleh hasil eksperimen arsitektur pada Bab 3.1.4, yang menunjuk
 bahwa penambahan kapasitas model tidak menghasilkan perbaikan berarti. Performa model
 dibatasi oleh **informasi yang tersedia pada data**, bukan oleh kapasitas komputasi
 model.
+
+Perbandingan dengan model pembanding pada Bab 3.2.6 menguatkan penafsiran tersebut.
+Regresi logistik yang hanya memiliki 22 parameter pada dataset binary mencapai F1-score
+0,4413, sedangkan ANN dengan 3.521 parameter mencapai 0,4377 pada threshold yang sama.
+Gradient boosting menyamai ANN pada kedua dataset. Apabila perbedaan performa antar
+dataset berasal dari kapasitas model, model yang lebih besar seharusnya jauh lebih baik.
+Kenyataannya keempat keluarga model berhenti pada angka yang berdekatan, sehingga yang
+membedakan kedua dataset adalah **kualitas sinyal pada fitur**, bukan pilihan arsitektur.
 
 \newpage
 
@@ -1074,19 +1376,55 @@ konfigurasi arsitektur diuji, dan seluruhnya menghasilkan performa dalam kisaran
 ketiga tidak memberi perbaikan yang berarti. Hal ini membuktikan bahwa batas performa
 ditentukan oleh kualitas fitur pada dataset, bukan oleh kapasitas jaringan.
 
-**6. Optimasi threshold memberikan perbaikan yang lebih besar daripada perubahan
-arsitektur.** Dengan menaikkan threshold dari 0,5 menjadi 0,6, accuracy meningkat 7,54
-poin persen dan F1-score meningkat 2,56 poin persen. Namun peningkatan ini disertai
-penurunan recall sebesar 14,50 poin persen. Threshold 0,60 dipilih sebagai konfigurasi
-akhir karena selisih F1-score-nya dengan threshold 0,65 hanya 0,17 poin persen,
-sementara selisih recall-nya mencapai 7,40 poin persen. Pemilihan threshold harus
-disesuaikan dengan konteks penggunaan dan biaya relatif dari setiap jenis kesalahan.
+**6. Optimasi threshold adalah keputusan kebijakan biaya, bukan optimasi angka.**
+Dengan menaikkan threshold dari 0,5 menjadi 0,6, accuracy meningkat 7,54 poin persen dan
+F1-score meningkat 2,56 poin persen, tetapi recall turun 14,50 poin persen. Interval
+kepercayaan 95% F1-score pada threshold 0,60 ([0,4556; 0,4723]) dan 0,65
+([0,4564; 0,4738]) bertumpang tindih hampir seluruhnya, sehingga keduanya setara secara
+statistik. Perbedaan yang nyata hanya pada recall. Threshold 0,60 dipilih karena pada
+titik itu tambahan recall masih sepadan dengan tambahan alarm palsu, sehingga pernyataan
+yang tepat adalah "0,60 dipilih berdasarkan biaya relatif kesalahan", bukan "0,60
+memaksimalkan F1-score".
 
 **7. Standardisasi fitur dan pencegahan kebocoran data merupakan tahap yang krusial.**
 Standardisasi terbukti penting pada dataset Dry Bean yang memiliki rentang nilai fitur
 sangat berbeda (dari 0,001 hingga 251.082). Penerapan `fit_transform()` pada data latih
 dan `transform()` pada data uji telah diverifikasi melalui atribut `n_samples_seen_`,
 dan hasilnya memastikan tidak terjadi kebocoran data.
+
+**8. ANN tidak unggul secara arsitektur dibandingkan model standar pada data tabular.**
+Pada dataset binary dengan threshold yang sama, F1-score ANN (0,4377) setara dengan
+regresi logistik (0,4413), pohon keputusan (0,4256), dan gradient boosting (0,4411).
+PR-AUC ANN 0,4181 hanya terpaut 0,0050 dari gradient boosting. Pada dataset Dry Bean,
+ANN unggul 0,0013 atas gradient boosting dan 0,0022 atas regresi logistik. Seluruh
+selisih tersebut berada di dalam interval kepercayaan, sehingga tidak dapat dianggap
+sebagai keunggulan. Perbaikan performa yang berarti pada penelitian ini berasal dari
+bobot kelas dan pemilihan threshold, bukan dari arsitektur jaringan.
+
+**9. PR-AUC dan lift memberi ukuran yang lebih jujur daripada ROC-AUC pada kelas
+timpang.** ROC-AUC 0,8261 terlihat baik, tetapi PR-AUC hanya 0,4181 dengan garis dasar
+prevalensi 0,1393, dan lift precision 2,54 kali. Pada threshold 0,60, model mendeteksi
+4.727 dari 7.069 penderita dengan konsekuensi 8.611 alarm palsu. Model layak dipakai
+sebagai alat penyaring awal, tetapi belum layak sebagai alat diagnosis.
+
+**10. Kebocoran duplikat tidak menggelembungkan hasil.** Sebanyak 13,47% baris uji
+memiliki kembaran identik di data latih. Setelah seluruh duplikat dibuang dan model
+dilatih ulang, PR-AUC justru naik dari 0,4181 menjadi 0,4423 dan F1-score threshold 0,60
+naik dari 0,4633 menjadi 0,4738, sedangkan ROC-AUC turun dari 0,8261 menjadi 0,8185.
+Tidak ada penurunan skor yang berarti, sehingga keputusan mempertahankan duplikat tidak
+merusak keabsahan evaluasi.
+
+**11. Probabilitas keluaran model belum terkalibrasi.** Rata-rata probabilitas 0,3776
+hampir tiga kali lipat proporsi penderita sebenarnya (0,1393), dengan ECE 0,2382. Setelah
+*Platt scaling*, Brier score turun dari 0,1780 menjadi 0,0977 dan ECE menjadi 0,0034.
+Nilai probabilitas hanya dapat dipakai sebagai peringkat sebelum dikalibrasi; pada skala
+terkalibrasi threshold 0,60 setara dengan risiko 19,55%.
+
+**12. Ketidakpastian hasil telah diukur.** Interval kepercayaan 95% untuk accuracy model
+multi-class adalah [0,9137; 0,9335] dan untuk F1-score macro [0,9265; 0,9440]. Pada model
+binary, interval accuracy [0,7047; 0,7127] dan F1-score [0,4297; 0,4451]. Seluruh
+perbandingan antar konfigurasi pada laporan ini ditafsirkan dengan memperhatikan lebar
+interval tersebut.
 
 ## 4.2. Saran
 
@@ -1114,3 +1452,19 @@ tersedia cukup sempit.
 dataset dari sumber dan periode yang berbeda untuk mengukur kemampuan generalisasi
 secara lebih objektif. Model yang dilatih pada data BRFSS 2015 belum tentu memiliki
 performa yang sama pada data populasi Indonesia, misalnya.
+
+**Validasi silang berulang.** Evaluasi pada tugas ini memakai satu kali pembagian data,
+sehingga interval kepercayaan hanya mencakup variasi sampel uji. *Bootstrap* tidak
+mengukur variasi akibat inisialisasi bobot dan urutan data latih. Validasi silang
+5 lipatan yang diulang beberapa kali (*repeated stratified k-fold*) dapat memisahkan
+kedua sumber variasi tersebut dan memberi perkiraan performa yang lebih kokoh.
+
+**Pembelajaran peka biaya secara eksplisit.** Pemilihan threshold 0,60 saat ini
+dirumuskan sebagai kebijakan biaya tanpa matriks biaya yang eksplisit. Apabila biaya
+satu false negative dan satu false positive dapat dikuantifikasi dari data layanan
+kesehatan, ambang optimal dapat diturunkan langsung dari matriks tersebut, dan keputusan
+tidak lagi bergantung pada penilaian subjektif.
+
+**Kalibrasi pada model multi-class.** Kalibrasi baru diterapkan pada model binary.
+Model multi-class dengan softmax juga cenderung *overconfident*; *temperature scaling*
+dapat diuji untuk memperbaiki ECE-nya apabila probabilitas per kelas hendak dilaporkan.

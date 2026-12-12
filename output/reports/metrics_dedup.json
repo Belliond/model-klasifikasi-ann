@@ -1,0 +1,26 @@
+{
+  "baris_awal": 253680,
+  "baris_setelah_dedup": 229474,
+  "baris_dibuang": 24206,
+  "latih": 183579,
+  "uji": 45895,
+  "epoch_dijalankan": 20,
+  "epoch_terbaik": 15,
+  "prevalensi": 0.15293604967861424,
+  "pr_auc": 0.4423004199700832,
+  "roc_auc": 0.8185039776576332,
+  "ambang_0_50": {
+    "accuracy": 0.701579692776991,
+    "precision": 0.31327255439342244,
+    "recall": 0.7979769197891438,
+    "f1": 0.44991565587597393
+  },
+  "ambang_0_60": {
+    "accuracy": 0.7850528379997821,
+    "precision": 0.37866643929058663,
+    "recall": 0.6327112124234221,
+    "f1": 0.4737824718621646
+  },
+  "ambang_terbaik_uji": 0.6200000000000003,
+  "ambang_terbaik_uji_f1": 0.47634016278417063
+}
